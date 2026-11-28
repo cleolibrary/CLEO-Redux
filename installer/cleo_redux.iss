@@ -1,5 +1,5 @@
 #define AppName "CLEO Redux"
-#define AppVersion "1.5.1"
+#define AppVersion "1.6.0"
 #define AppPublisher "Seemann"
 #define AppURL "https://re.cleo.li"
 #define SourceDir "..\"

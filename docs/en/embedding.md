@@ -72,6 +72,8 @@ In the self-hosted mode CLEO Redux supports [own bindings](./api.md#cleo-redux-b
 
 You can use all standard JavaScript features. The list of available commands can be seen in the auto-generated file `.config/unknown.d.ts`.
 
+A plugin can also provide a bridge to translate JS commands into the format the host understands using custom [command backend](./using-sdk.md#custom-command-backends).
+
 ## Manifest
 
 Manifest is a file with static configuration for the given host. Can be used with any host to override some default values. The configuration should be stored in `.config\manifest.json` with the following structure:
@@ -123,7 +125,7 @@ A file that is not well-formed JSON, or that misses `schema`/`symbols`, is repor
 
 `.gps` files are loaded on any host by default, drop them into `.config` folder to extend or overwrite the symbol table.
 
-To get an absolute address of a symbol from a script use [Memory.Translate](./using-memory.md#finding-memory-addresses).
+To get an absolute address of a symbol from a script use [Memory.Translate](./using-memory.md#finding-memory-addresses). A plugin can resolve the same symbols with [`GetSymbolAddress`](./using-sdk.md#lookup-of-game-symbols).
 
 ### Examples
 
