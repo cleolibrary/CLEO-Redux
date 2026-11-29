@@ -26,7 +26,7 @@ For the complete reference on supported features [refer to this page](https://gi
 
 CLEO Redux supports Windows 8, 10, and 11 (recommended).
 
-Windows 7 requires a separate build of CLEO Redux (available in both 32-bit and 64-bit versions). Its stability is not guaranteed.
+Windows 7 requires a [separate build](https://github.com/cleolibrary/CLEO-Redux/releases/tag/1.6.0-windows7) of CLEO Redux. Its stability is not guaranteed.
 
 ## License
 
