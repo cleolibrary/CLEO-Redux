@@ -1,3 +1,31 @@
+### 1.6.0 - November 28, 2026
+
+- improved stability during script hot reload, which often caused internal errors
+- prevent the host from crashing on some malformed arguments that can't be represented internally (e.g., a string with an unpaired UTF-16 surrogate, or a Vector3 component that is not convertible to a number)
+- `log()` now prints non-enumerable object properties, so the properties of the global `CLEO` object are shown too
+- CLEO Redux now checks if CLEO Library is present in its current directory in addition to the game root
+- added the `DelegateCs` option to `cleo.ini` to force running compiled scripts via CLEO Library (delegate mode) even if CLEO is not found in either root or current directory.
+- fixed CLEO Redux not running on Vice City DE (v1.0.112.6680 / Epic)
+- fixed a runtime error on `log(ONMISSION)`
+- fixed error messages in TypeScript reporting the wrong source position
+- fixed the generated API for classes with two or more levels of inheritance. A base class could be written after its subclass, which made `class A extends B` fail with "B is not initialized"
+- [IV] fixed commands that return several values where one of them is a vector: only the first result was returned (e.g., `GET_MODEL_DIMENSIONS`, `GET_CLOSEST_ROAD`)
+- [SA] fixed incompatibility with some CLEO5 commands (i.e., `PICK_RANDOM_INT`, `PICK_RANDOM_FLOAT`, `PICK_RANDOM_TEXT`)
+
+**SDK AND PLUGINS**
+
+- new [Audio plugin](https://github.com/cleolibrary/CLEO-Redux/tree/master/plugins/Audio/README.md) (port of CLEO5's Audio plugin)
+- `manifest.json` now accepts an optional [`locator`](https://re.cleo.li/docs/en/embedding.html#Manifest) field that extends the built-in symbol table
+- new SDK method `RegisterJitBackend` lets a plugin give a game its own command backend. See the [example backend](https://github.com/x87/CLEO-Redux-Witcher3) for The Witcher 3: Wild Hunt
+- new SDK callbacks `OnBeforeGameProcess` and `OnAfterGameProcess` to run on every game loop iteration, including during game pause. They receive the current time, the time step, and the `is_paused` and `is_restarting` flags
+- new `Directory::ASI` value for the SDK method `GetDirectoryPath` returns the directory `cleo_redux.asi` was loaded from, which may not be the root directory.
+- fixed the SDK method `GetSymbolAddress` not supporting pointer symbols (`*name`), which made it disagree with `Memory.Translate`
+- updated the SDK headers and import libraries to version 8 (`SDK/cleo_redux_sdk.h`, `SDK/cleo_redux_sdk.rs`, `SDK/cleo_redux.lib`, `SDK/cleo_redux64.lib`)
+
+**BREAKING CHANGES**
+
+- bumped minimum required versions of [command definitions](https://re.cleo.li/docs/en/definitions.html)
+
 ### 1.5.1 - September 26, 2026
 
 - fix strings returned from SDK commands losing their first character in some cases
