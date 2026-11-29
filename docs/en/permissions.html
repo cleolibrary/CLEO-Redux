@@ -158,14 +158,14 @@
 <p>If the file is named differently without the required permission tokens, CLEO rejects unsafe operations.</p>
 <h4 id="directory-names-jsts-only"><a class="header" href="#directory-names-jsts-only">Directory Names (JS/TS Only)</a></h4>
 <p>For <a href="./script-lifecycle.html#organizing-scripts">script directories</a> (subdirectories with <code>index.js</code>/<code>index.ts</code>), include permission tokens in the directory name:</p>
-<pre><code>CLEO/
+<pre><code>cleo/
 ├─ my_mod[mem][dll]/
 │  ├─ index.ts
 │  ├─ utils.ts
 </code></pre>
 <h4 id="modjson-manifest-jsts-only"><a class="header" href="#modjson-manifest-jsts-only">mod.json Manifest (JS/TS Only)</a></h4>
 <p>Alternatively, declare permissions in a <code>mod.json</code> file within your script directory:</p>
-<pre><code>CLEO/
+<pre><code>cleo/
 ├─ my_mod/
 │  ├─ mod.json
 │  ├─ index.ts

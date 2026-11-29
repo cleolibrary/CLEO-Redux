@@ -142,9 +142,23 @@
                     <main>
                         <h1 id="rust-sdk"><a class="header" href="#rust-sdk">Rust SDK</a></h1>
 <p>Rust SDK uses similar to C++ interface with some extra wrapping methods to allow easily convert between C and Rust types. The header file is available as a <a href="https://crates.io/crates/cleo_redux_sdk">crate</a> on crates.io. See the documentation <a href="https://docs.rs/cleo_redux_sdk/latest/">here</a>.</p>
+<p>The crate already declares the native dependency on <code>cleo_redux.lib</code> (32-bit) or <code>cleo_redux64.lib</code> (64-bit), so a plugin only has to add <code>cleo_redux_sdk</code> to its dependencies.</p>
+<h2 id="linking"><a class="header" href="#linking">Linking</a></h2>
+<p>Download <a href="https://github.com/cleolibrary/CLEO-Redux/blob/master/SDK/cleo_redux.lib?raw=true"><code>cleo_redux.lib</code></a> and <a href="https://github.com/cleolibrary/CLEO-Redux/blob/master/SDK/cleo_redux64.lib?raw=true"><code>cleo_redux64.lib</code></a> (both live in the <a href="https://github.com/cleolibrary/CLEO-Redux/tree/master/SDK"><code>SDK</code></a> folder) and put that folder on the linker's search path with <code>-L</code>:</p>
+<pre><code class="language-toml"># .cargo/config.toml
+[build]
+target = &quot;i686-pc-windows-msvc&quot; # or &quot;x86_64-pc-windows-msvc&quot;
+
+[target.i686-pc-windows-msvc]
+rustflags = [
+    &quot;-C&quot;, &quot;target-feature=+crt-static&quot;,
+    &quot;-C&quot;, &quot;link-arg=/OUT:build/MyPlugin.cleo&quot;,
+    &quot;-L&quot;, &quot;../../SDK&quot;
+]
+</code></pre>
+<p>Relative <code>-L</code> paths are resolved from the package directory.</p>
 <h2 id="example"><a class="header" href="#example">Example</a></h2>
-<p>See the <code>Input</code> plugin. It adds a bunch of new commands to check or emulate keyboard and mouse input. 
-https://github.com/cleolibrary/CLEO-Redux/tree/master/plugins/Input</p>
+<p>See the <a href="https://github.com/cleolibrary/CLEO-Redux/tree/master/plugins/Input">Input</a> plugin. It adds a bunch of new commands to check or emulate keyboard and mouse input. </p>
 
                     </main>
 

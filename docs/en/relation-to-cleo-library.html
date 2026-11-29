@@ -149,7 +149,8 @@
 <p>In the standalone mode your game directory contains <code>cleo_redux.asi</code> (or <code>cleo_redux64.asi</code>) file and there is no <code>cleo.asi</code> (or <code>III.CLEO.asi</code> or <code>VC.CLEO.asi</code>) file from CLEO Library. This mode does not work in the classic GTA San Andreas.</p>
 <h2 id="running-cleo-redux-as-an-addon-to-cleo-library"><a class="header" href="#running-cleo-redux-as-an-addon-to-cleo-library">Running CLEO Redux as an addon to CLEO library</a></h2>
 <p>As an addon CLEO Redux runs alongside CLEO Library delegating it all the care for custom scripts. It means all custom scripts and plugins made for CLEO Library will continue working exactly the same. CLEO Redux only manages JS scripts. All custom commands become available to JavaScript runtime, which means you can use commands currently not implemented natively in CLEO Redux, for example for <a href="https://library.sannybuilder.com/#/gta3/classes/File">files</a>.</p>
-<p>In the delegate mode your game directory contains both <code>cleo.asi</code> (or <code>III.CLEO.asi</code> or <code>VC.CLEO.asi</code>) from CLEO Library and <code>cleo_redux.asi</code> (or <code>cleo_redux64.asi</code>). This mode works in classic GTA III, GTA Vice City and GTA San Andreas where CLEO Library exists.</p>
+<p>CLEO Redux detects the other instance automatically by looking for <code>cleo.asi</code>, <code>III.CLEO.asi</code>, or <code>VC.CLEO.asi</code> in the root directory and in the directory <code>cleo_redux.asi</code>/<code>cleo_redux64.asi</code> was loaded from. If the file can not be found, e.g. when CLEO Library is served from modloader, set <a href="./config.html"><code>DelegateCs=1</code></a> in the <code>cleo.ini</code> file to force the delegate mode.</p>
+<p>The delegate mode works in classic GTA III, GTA Vice City and GTA San Andreas where CLEO Library exists.</p>
 
                     </main>
 

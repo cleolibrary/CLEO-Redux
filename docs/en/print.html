@@ -158,9 +158,8 @@
 </ul>
 <p>For the complete reference on supported features <a href="https://github.com/cleolibrary/CLEO-Redux/wiki/Feature-Support-Matrix">refer to this page</a>. Also there are known limitations <a href="unsupported.html">listed here</a>.</p>
 <h2 id="supported-windows-versions"><a class="header" href="#supported-windows-versions">Supported Windows Versions</a></h2>
-<p>CLEO Redux supports Windows 10 and Windows 11.</p>
-<p>Windows 7 support was removed in version 1.3.0; version 1.2.2 is the last release that supports Windows 7. </p>
-<p>Other Windows versions have not been tested.</p>
+<p>CLEO Redux supports Windows 8, 10, and 11 (recommended).</p>
+<p>Windows 7 requires a separate build of CLEO Redux (available in both 32-bit and 64-bit versions). Its stability is not guaranteed.</p>
 <h2 id="license"><a class="header" href="#license">License</a></h2>
 <p>CLEO Redux is available under the <a href="https://re.cleo.li/LICENSE.txt">end-user license agreement</a></p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="relation-to-cleo-library"><a class="header" href="#relation-to-cleo-library">Relation to CLEO Library</a></h1>
@@ -172,7 +171,8 @@
 <p>In the standalone mode your game directory contains <code>cleo_redux.asi</code> (or <code>cleo_redux64.asi</code>) file and there is no <code>cleo.asi</code> (or <code>III.CLEO.asi</code> or <code>VC.CLEO.asi</code>) file from CLEO Library. This mode does not work in the classic GTA San Andreas.</p>
 <h2 id="running-cleo-redux-as-an-addon-to-cleo-library"><a class="header" href="#running-cleo-redux-as-an-addon-to-cleo-library">Running CLEO Redux as an addon to CLEO library</a></h2>
 <p>As an addon CLEO Redux runs alongside CLEO Library delegating it all the care for custom scripts. It means all custom scripts and plugins made for CLEO Library will continue working exactly the same. CLEO Redux only manages JS scripts. All custom commands become available to JavaScript runtime, which means you can use commands currently not implemented natively in CLEO Redux, for example for <a href="https://library.sannybuilder.com/#/gta3/classes/File">files</a>.</p>
-<p>In the delegate mode your game directory contains both <code>cleo.asi</code> (or <code>III.CLEO.asi</code> or <code>VC.CLEO.asi</code>) from CLEO Library and <code>cleo_redux.asi</code> (or <code>cleo_redux64.asi</code>). This mode works in classic GTA III, GTA Vice City and GTA San Andreas where CLEO Library exists.</p>
+<p>CLEO Redux detects the other instance automatically by looking for <code>cleo.asi</code>, <code>III.CLEO.asi</code>, or <code>VC.CLEO.asi</code> in the root directory and in the directory <code>cleo_redux.asi</code>/<code>cleo_redux64.asi</code> was loaded from. If the file can not be found, e.g. when CLEO Library is served from modloader, set <a href="./config.html"><code>DelegateCs=1</code></a> in the <code>cleo.ini</code> file to force the delegate mode.</p>
+<p>The delegate mode works in classic GTA III, GTA Vice City and GTA San Andreas where CLEO Library exists.</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="installation"><a class="header" href="#installation">Installation</a></h1>
 <ul>
 <li><a href="installation.html#cleo-directory">CLEO Directory</a></li>
@@ -202,7 +202,7 @@
 <p>If you don't want to or can't use the installer, try portable versions available starting from version 1.3.1. There are two separate archives for 32-bit and 64-bit games. Download one that matches your game and extract it into the game folder. The portable version does not include the ASI loader, so you need to <a href="installation.html#dependency-on-asi-loader">provide it yourself</a>. Note that portable versions don't include some <a href="./installation-plugins.html">plugins</a>, so you may need to install them manually.</p>
 <h2 id="cleo-directory"><a class="header" href="#cleo-directory">CLEO Directory</a></h2>
 <p>CLEO directory is the primary location where you install <a href="./installation-scripts.html">CLEO scripts</a>, <a href="./installation-plugins.html">CLEO plugins</a> and <a href="./using-fxt.html">custom texts</a>. CLEO Redux automatically creates this folder during installation and any time the game starts.</p>
-<p>In most cases this directory can be found in the game folder. If, however, CLEO lacks write permissions there and fails to create new files, it uses an alternate path at <code>C:\Users\&lt;your_username&gt;\AppData\Roaming\CLEO Redux</code>. <code>cleo_redux.log</code> and the <code>CLEO</code> directory can be found there.</p>
+<p>In most cases this directory can be found in the game folder. If, however, CLEO lacks write permissions there and fails to create new files, it uses an alternate path at <code>C:\Users\&lt;your_username&gt;\AppData\Roaming\CLEO Redux</code>. <code>cleo_redux.log</code> and the <code>cleo</code> directory can be found there.</p>
 <h2 id="dependency-on-asi-loader"><a class="header" href="#dependency-on-asi-loader">Dependency on ASI Loader</a></h2>
 <p>CLEO Redux is distributed as a dynamic-load library with an <code>.asi</code> extension. Historically ASI files have been used in GTA III and Vice City as addons to the Miles Sound System library (Mss32) which loads them into the game process. More recent titles didn't use MSS, so the modding community developed custom loaders commonly named &quot;ASI Loader&quot; to continue using ASI for any custom code to be injected into the game.</p>
 <p><a href="https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases">Ultimate ASI Loader</a> by ThirteenAG can be used to load CLEO Redux in any game. It gets downloaded during CLEO Redux setup. You may opt out of installing Ultimate ASI Loader if you have other means of injecting ASI files into the game (i.e. an alternative loader) or the game already supports ASI, e.g. by using MSS lib.</p>
@@ -225,11 +225,11 @@
 <p>To uninstall CLEO Redux perform the following steps:</p>
 <ul>
 <li>Delete <code>cleo_redux.asi</code> (or <code>cleo_redux64.asi</code>).</li>
-<li>Delete the <code>CLEO</code> folder (optional).</li>
+<li>Delete the <code>cleo</code> folder (optional).</li>
 <li>Delete the <code>cleo_redux.log</code> (optional)</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="plugins"><a class="header" href="#plugins">Plugins</a></h1>
-<p>Plugins are optional programs adding extra scripting commands with the help of <a href="./using-sdk.html">CLEO Redux SDK</a>. A plugin file has a <code>.cleo</code> extension and should be copied to the <code>CLEO\CLEO_PLUGINS</code> directory.</p>
+<p>Plugins are optional programs adding extra scripting commands with the help of <a href="./using-sdk.html">CLEO Redux SDK</a>. A plugin file has a <code>.cleo</code> extension and should be copied to the <code>cleo\cleo_plugins</code> directory.</p>
 <h2 id="list-of-plugins"><a class="header" href="#list-of-plugins">List of plugins</a></h2>
 <table><thead><tr><th>Name</th><th>Description</th><th>Link</th><th>Portable</th></tr></thead><tbody>
 <tr><td><a href="https://library.sannybuilder.com/#/unknown_x86/ini">IniFiles</a></td><td>Reading from and writing to INI files</td><td><a href="https://github.com/cleolibrary/CLEO-Redux/tree/master/plugins/IniFiles">src</a></td><td>Yes</td></tr>
@@ -239,15 +239,16 @@
 <tr><td><a href="https://library.sannybuilder.com/#/unknown_x86/memops">MemoryOperations</a></td><td>Low-level memory operations</td><td><a href="https://github.com/cleolibrary/CLEO-REDUX-PLUGINS">GitHub repo</a></td><td>No</td></tr>
 <tr><td>Frontend</td><td>Checking for updates on GitHub and displaying information in the main menu</td><td>Available only in the installer</td><td>No</td></tr>
 <tr><td>Events</td><td>Emitting <a href="./events.html">custom events</a></td><td><a href="https://github.com/cleolibrary/CLEO-Redux/tree/master/plugins/Events">src</a></td><td>Yes</td></tr>
+<tr><td><a href="https://library.sannybuilder.com/#/unknown_x86/script/extensions/audio">Audio</a></td><td>Playing MP3/WAV files with 2D and 3D sound (needs <code>bass.dll</code>)</td><td><a href="https://github.com/cleolibrary/CLEO-Redux/tree/master/plugins/Audio">src</a></td><td>Yes</td></tr>
 </tbody></table>
 <p>Plugins are included in the CLEO Redux installer. You can opt out of some of them by unchecking the corresponding checkbox in the installer.
 Portable plugins are also included in the portable versions of CLEO Redux (standalone archives). Non-portable plugins need to be downloaded and installed manually.</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="scripts"><a class="header" href="#scripts">Scripts</a></h1>
 <h2 id="adding-a-new-script"><a class="header" href="#adding-a-new-script">Adding a new script</a></h2>
-<p>Generally a script file (<code>.cs</code>, <code>.js</code>, <code>.ts</code>) should just be copied to the <code>CLEO</code> directory. Some scripts may require extra steps for installation. In case of any issues check the script documentation or ask its author.</p>
-<p><a href="./script-lifecycle.html#organizing-scripts">Complex JS scripts</a> with dependencies may be distributed as folders with <code>index.js</code> or <code>index.ts</code> and other files in it. Copy such folders to the <code>CLEO</code> directory.</p>
+<p>Generally a script file (<code>.cs</code>, <code>.js</code>, <code>.ts</code>) should just be copied to the <code>cleo</code> directory. Some scripts may require extra steps for installation. In case of any issues check the script documentation or ask its author.</p>
+<p><a href="./script-lifecycle.html#organizing-scripts">Complex JS scripts</a> with dependencies may be distributed as folders with <code>index.js</code> or <code>index.ts</code> and other files in it. Copy such folders to the <code>cleo</code> directory.</p>
 <h2 id="removing-the-script"><a class="header" href="#removing-the-script">Removing the script</a></h2>
-<p>Delete the script file from <code>CLEO</code> directory. Some scripts may require extra steps for undoing the installation. In case of any issues check the script documentation or ask its author.</p>
+<p>Delete the script file from <code>cleo</code> directory. Some scripts may require extra steps for undoing the installation. In case of any issues check the script documentation or ask its author.</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="first-steps"><a class="header" href="#first-steps">First steps</a></h1>
 <ul>
 <li><a href="first-steps.html#introduction">Introduction</a></li>
@@ -413,12 +414,13 @@ log(&quot;2 + 3 =&quot;, result);
 }, 1000);
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="configuration"><a class="header" href="#configuration">Configuration</a></h1>
-<p>CLEO Redux exposes some of the configurable settings in the file <code>CLEO\.config\cleo.ini</code>.</p>
+<p>CLEO Redux exposes some of the configurable settings in the file <code>cleo\.config\cleo.ini</code>.</p>
 <h2 id="general"><a class="header" href="#general">General</a></h2>
 <ul>
 <li><code>AllowCs</code> - when set to <code>1</code> CLEO loads and executes <code>*.cs</code> files located in the <a href="./cleo-directory.html">CLEO directory</a>. Enabled by default.</li>
+<li><code>DelegateCs</code> - when set to <code>1</code> CLEO Redux hands compiled scripts (<code>*.cs</code>) over to <a href="./relation-to-cleo-library.html#running-cleo-redux-as-an-addon-to-cleo-library">another instance of CLEO</a> and disables its own CS support. Useful when the other instance can not be detected automatically, e.g. when it is served from modloader. Takes precedence over <code>AllowCs</code>. Disabled by default.</li>
 <li><code>AllowJs</code> - when set to <code>1</code> CLEO loads and executes <code>*.js</code> and <code>*.ts</code> files located in the <a href="./cleo-directory.html">CLEO directory</a>. Enabled by default.</li>
-<li><code>AllowFxt</code> - when set to <code>1</code> CLEO loads and <a href="./using-fxt.html">uses</a> <code>*.fxt</code> files located in the CLEO\CLEO_TEXT directory. Enabled by default.</li>
+<li><code>AllowFxt</code> - when set to <code>1</code> CLEO loads and <a href="./using-fxt.html">uses</a> <code>*.fxt</code> files located in the cleo\cleo_text directory. Enabled by default.</li>
 <li><code>LogOpcodes</code> - when set to <code>1</code> CLEO <a href="./log.html">logs</a> all executed opcodes in custom scripts.</li>
 <li><code>PermissionLevel</code> - sets the <a href="./permissions.html">permission level</a> for unsafe operations (see below). Default is <code>Lax</code>.</li>
 <li><code>LogDirectory</code> - specifies a custom directory for the <a href="./log.html">log file</a>.</li>
@@ -448,14 +450,14 @@ log(&quot;2 + 3 =&quot;, result);
 <p>If the file is named differently without the required permission tokens, CLEO rejects unsafe operations.</p>
 <h4 id="directory-names-jsts-only"><a class="header" href="#directory-names-jsts-only">Directory Names (JS/TS Only)</a></h4>
 <p>For <a href="./script-lifecycle.html#organizing-scripts">script directories</a> (subdirectories with <code>index.js</code>/<code>index.ts</code>), include permission tokens in the directory name:</p>
-<pre><code>CLEO/
+<pre><code>cleo/
 ├─ my_mod[mem][dll]/
 │  ├─ index.ts
 │  ├─ utils.ts
 </code></pre>
 <h4 id="modjson-manifest-jsts-only"><a class="header" href="#modjson-manifest-jsts-only">mod.json Manifest (JS/TS Only)</a></h4>
 <p>Alternatively, declare permissions in a <code>mod.json</code> file within your script directory:</p>
-<pre><code>CLEO/
+<pre><code>cleo/
 ├─ my_mod/
 │  ├─ mod.json
 │  ├─ index.ts
@@ -490,7 +492,7 @@ log(&quot;2 + 3 =&quot;, result);
 <div style="break-before: page; page-break-before: always;"></div><h1 id="compiled-scripts"><a class="header" href="#compiled-scripts">Compiled Scripts</a></h1>
 <p>Older games in Grand Theft Auto 3D series (GTA III, Vice City, San Andreas) use a custom binary format to store compiled scripts. This format is known as <a href="https://gtamods.com/wiki/SCM_Instruction">SCM</a>. CLEO Library and CLEO Redux uses the same format for custom scripts. They usually have a <code>.cs</code> extension.</p>
 <p>CS scripts run alongside the original SCM scripts and are subject to the <a href="https://docs.sannybuilder.com/scm-documentation/gta-limits">same limitations</a>.</p>
-<p><a href="the-definitive-edition-faq.html#how-do-i-compile-cleo-scripts-with-sanny-builder">Check the FAQ</a> for the information on CS support in the remastered games.</p>
+<p><a href="the-definitive-edition-faq.html#how-do-i-compile-cleo-scripts-for-the-trilogy-with-sanny-builder">Check the FAQ</a> for the information on CS support in the remastered games.</p>
 <h2 id="writing-a-compiled-script"><a class="header" href="#writing-a-compiled-script">Writing a Compiled Script</a></h2>
 <blockquote>
 <p>For a detailed step-by-step tutorial <a href="https://gtamods.com/wiki/CLEO/Tutorial">visit this page</a>. It's applicable to CLEO Redux.</p>
@@ -512,7 +514,7 @@ log(&quot;2 + 3 =&quot;, result);
 <p>CLEO Redux does not support saving the script status (a feature of CLEO Library) and there are no plans on adding this feature.</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="custom-commands"><a class="header" href="#custom-commands">Custom Commands</a></h1>
 <blockquote>
-<p>The following commands are for classic GTA games only. For GTA The Trilogy <a href="the-definitive-edition-faq.html#can-i-use-cleo-opcodes">check this information</a>.</p>
+<p>The following commands are for classic GTA games only. For GTA The Trilogy <a href="the-definitive-edition-faq.html#what-commands-are-available">check this information</a>.</p>
 </blockquote>
 <p>CLEO Redux supports all original opcodes available in the given game. On top of those it adds a few new commands listed below. Note that they strictly match the opcodes of CLEO Library.</p>
 <ul>
@@ -539,18 +541,18 @@ log(&quot;2 + 3 =&quot;, result);
 </blockquote>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="definitions"><a class="header" href="#definitions">Definitions</a></h1>
 <p>Due to the dynamic nature of JavaScript CLEO Redux needs to know an interface of each native command, i.e. a number of input arguments and returned values and their types. <a href="https://library.sannybuilder.com">Sanny Builder Library</a> serves as the source of command definitions for CLEO Redux.</p>
-<p>At start CLEO validates that a definition file is present and correct and if not tries to download it from GitHub (see the table below) into your local <code>CLEO/.config</code> directory. If that did not happen, or you don't want to let CLEO make network calls, manually download the required file and place it in the <code>CLEO/.config</code> directory.</p>
+<p>At start CLEO validates that a definition file is present and correct and if not tries to download it from GitHub (see the table below) into your local <code>cleo\.config</code> directory. If that did not happen, or you don't want to let CLEO make network calls, manually download the required file and place it in the <code>cleo\.config</code> directory.</p>
 <table><thead><tr><th>Game</th><th>File</th><th>Minimum Required Version</th></tr></thead><tbody>
-<tr><td>GTA III, re3</td><td><a href="https://github.com/sannybuilder/library/blob/master/gta3/gta3.json">gta3.json</a></td><td><code>0.389</code></td></tr>
-<tr><td>GTA VC, reVC</td><td><a href="https://github.com/sannybuilder/library/blob/master/vc/vc.json">vc.json</a></td><td><code>0.401</code></td></tr>
-<tr><td>GTA San Andreas (Classic) 1.0</td><td><a href="https://github.com/sannybuilder/library/blob/master/sa/sa.json">sa.json</a></td><td><code>1.52</code></td></tr>
-<tr><td>GTA III: The Definitive Edition</td><td><a href="https://github.com/sannybuilder/library/blob/master/gta3_unreal/gta3_unreal.json">gta3_unreal.json</a></td><td><code>0.306</code></td></tr>
-<tr><td>Vice City: The Definitive Edition</td><td><a href="https://github.com/sannybuilder/library/blob/master/vc_unreal/vc_unreal.json">vc_unreal.json</a></td><td><code>0.318</code></td></tr>
-<tr><td>San Andreas: The Definitive Edition</td><td><a href="https://github.com/sannybuilder/library/blob/master/sa_unreal/sa_unreal.json">sa_unreal.json</a></td><td><code>0.493</code></td></tr>
+<tr><td>GTA III, re3</td><td><a href="https://github.com/sannybuilder/library/blob/master/gta3/gta3.json">gta3.json</a></td><td><code>0.395</code></td></tr>
+<tr><td>GTA VC, reVC</td><td><a href="https://github.com/sannybuilder/library/blob/master/vc/vc.json">vc.json</a></td><td><code>0.408</code></td></tr>
+<tr><td>GTA San Andreas (Classic) 1.0</td><td><a href="https://github.com/sannybuilder/library/blob/master/sa/sa.json">sa.json</a></td><td><code>1.68</code></td></tr>
+<tr><td>GTA III: The Definitive Edition</td><td><a href="https://github.com/sannybuilder/library/blob/master/gta3_unreal/gta3_unreal.json">gta3_unreal.json</a></td><td><code>0.311</code></td></tr>
+<tr><td>Vice City: The Definitive Edition</td><td><a href="https://github.com/sannybuilder/library/blob/master/vc_unreal/vc_unreal.json">vc_unreal.json</a></td><td><code>0.321</code></td></tr>
+<tr><td>San Andreas: The Definitive Edition</td><td><a href="https://github.com/sannybuilder/library/blob/master/sa_unreal/sa_unreal.json">sa_unreal.json</a></td><td><code>0.501</code></td></tr>
 <tr><td>GTA IV</td><td><a href="https://github.com/sannybuilder/library/blob/master/gta_iv/gta_iv.json">gta_iv.json</a></td><td><code>0.108</code></td></tr>
-<tr><td>Unknown (32-bit)</td><td><a href="https://github.com/sannybuilder/library/blob/master/unknown_x86/unknown_x86.json">unknown_x86.json</a></td><td><code>0.236</code></td></tr>
-<tr><td>Unknown (64-bit)</td><td><a href="https://github.com/sannybuilder/library/blob/master/unknown_x64/unknown_x64.json">unknown_x64.json</a></td><td><code>0.239</code></td></tr>
-<tr><td>Bully: Scholarship Edition</td><td><a href="https://github.com/sannybuilder/library/blob/master/bully/bully.json">bully.json</a></td><td><code>0.122</code></td></tr>
+<tr><td>Unknown (32-bit)</td><td><a href="https://github.com/sannybuilder/library/blob/master/unknown_x86/unknown_x86.json">unknown_x86.json</a></td><td><code>0.237</code></td></tr>
+<tr><td>Unknown (64-bit)</td><td><a href="https://github.com/sannybuilder/library/blob/master/unknown_x64/unknown_x64.json">unknown_x64.json</a></td><td><code>0.240</code></td></tr>
+<tr><td>Bully: Scholarship Edition</td><td><a href="https://github.com/sannybuilder/library/blob/master/bully/bully.json">bully.json</a></td><td><code>0.125</code></td></tr>
 </tbody></table>
 <p>CLEO Redux uses compound definitions (a combination of the primary JSON file for the current game and a JSON file for the Unknown host). It lets SDK commands to work in JS scripts regardless of them being defined or not in the primary JSON file. You should notice that during updates CLEO downloads both <code>&lt;game&gt;.json</code> and <code>unknown.json</code> as well as the accompanying <code>enums.js</code> files. It should not affect any existing scripts.</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="script-lifecycle"><a class="header" href="#script-lifecycle">Script Lifecycle</a></h1>
@@ -577,7 +579,7 @@ log(&quot;2 + 3 =&quot;, result);
 <p>Boot scripts are identified by the <code>.boot.mjs</code> or <code>.boot.mts</code> filename suffix (case-insensitive). For example:</p>
 <ul>
 <li><code>init.boot.mjs</code></li>
-<li><code>CLEO/mod/mod.boot.mjs</code></li>
+<li><code>cleo\mod\mod.boot.mjs</code></li>
 </ul>
 <p>Boot scripts have the following characteristics:</p>
 <ul>
@@ -591,8 +593,8 @@ log(&quot;Initializing...&quot;);
 <h2 id="organizing-scripts"><a class="header" href="#organizing-scripts">Organizing Scripts</a></h2>
 <p>A single self-contained script file can be placed directly in the <a href="./cleo-directory.html">CLEO directory</a>.</p>
 <p>Consider this example structure:</p>
-<pre><code>CLEO/
-├─ CLEO_TEXT/
+<pre><code>cleo/
+├─ cleo_text/
 │  ├─ main.fxt
 ├─ folderA/
 │  ├─ text.fxt
@@ -603,12 +605,12 @@ log(&quot;Initializing...&quot;);
 ├─ script1.js
 ├─ script2.cs
 </code></pre>
-<p>By default CLEO Redux loads all CS and JS files from the root of the CLEO directory and FXT files from the <code>CLEO_TEXT</code> folder. So it loads <code>script1.js</code>, <code>script2.cs</code>, and <code>main.fxt</code>.</p>
+<p>By default CLEO Redux loads all CS and JS files from the root of the CLEO directory and FXT files from the <code>cleo_text</code> folder. So it loads <code>script1.js</code>, <code>script2.cs</code>, and <code>main.fxt</code>.</p>
 <h3 id="script-directories-indexjsindexts"><a class="header" href="#script-directories-indexjsindexts">Script Directories (index.js/index.ts)</a></h3>
 <p>Complex JS/TS scripts having a lot of dependencies (imported files, <a href="./using-fxt.html">FXT</a> dictionaries) can be organized in folders. CLEO Redux scans the subdirectories of the <a href="./cleo-directory.html">CLEO directory</a> and finds directories with either an <code>index.js</code>/<code>index.ts</code> file or a <code>mod.json</code> manifest file.</p>
 <p>When using <code>index.js</code> or <code>index.ts</code> as the entry point, CLEO Redux runs this file and also loads all FXT files from the same directory. In the example above, CLEO loads <code>index.js</code> and <code>text.fxt</code> located in the <code>folderA</code> and skips <code>folderB</code> as there is no <code>index.js</code> file.</p>
 <blockquote>
-<p>CLEO_TEXT, CLEO_PLUGINS, and .config directories are exempt from this rule and are reserved for other purposes.</p>
+<p>cleo_text, cleo_plugins, and .config directories are exempt from this rule and are reserved for other purposes.</p>
 </blockquote>
 <h3 id="using-modjson-manifest"><a class="header" href="#using-modjson-manifest">Using mod.json manifest</a></h3>
 <blockquote>
@@ -621,7 +623,7 @@ log(&quot;Initializing...&quot;);
 <li>Define multiple entry points (JavaScript/TypeScript only)</li>
 </ul>
 <p>Here's an example using <code>mod.json</code>:</p>
-<pre><code>CLEO/
+<pre><code>cleo/
 ├─ my_mod/
 │  ├─ mod.json
 │  ├─ main.ts
@@ -670,13 +672,13 @@ log(&quot;Initializing...&quot;);
 <ul>
 <li>Extensions: <code>.js</code>, <code>.mjs</code>, <code>.ts</code>, <code>.mts</code></li>
 </ul>
-<p><code>./</code> in a path resolves to the current file's directory. If a script is located at <code>C:\Game\CLEO\mod1\extra\addon.js</code> and it contains <code>import { foo } from './bar.js'</code>, the runtime will try to load <code>C:\Game\CLEO\mod1\extra\bar.js</code>.</p>
-<p><code>../</code> resolves to the parent directory. If a script is located at <code>C:\Game\CLEO\mod1\extra\addon.js</code> and it contains <code>import { foo } from '../bar.js'</code>, the runtime will try to load <code>C:\Game\CLEO\mod1\bar.js</code>. You can combine <code>../</code> to traverse multiple levels up.</p>
-<p>To avoid running imported <code>.js</code> files as standalone scripts, either put them into a separate folder outside of the main <a href="./cleo-directory.html">CLEO directory</a> (e.g. <code>CLEO/includes/</code>) or use the extension <code>.mjs</code> (or <code>.mts</code> for TypeScript files).</p>
+<p><code>./</code> in a path resolves to the current file's directory. If a script is located at <code>C:\Game\cleo\mod1\extra\addon.js</code> and it contains <code>import { foo } from './bar.js'</code>, the runtime will try to load <code>C:\Game\cleo\mod1\extra\bar.js</code>.</p>
+<p><code>../</code> resolves to the parent directory. If a script is located at <code>C:\Game\cleo\mod1\extra\addon.js</code> and it contains <code>import { foo } from '../bar.js'</code>, the runtime will try to load <code>C:\Game\cleo\mod1\bar.js</code>. You can combine <code>../</code> to traverse multiple levels up.</p>
+<p>To avoid running imported <code>.js</code> files as standalone scripts, either put them into a separate folder outside of the main <a href="./cleo-directory.html">CLEO directory</a> (e.g. <code>cleo\includes\</code>) or use the extension <code>.mjs</code> (or <code>.mts</code> for TypeScript files).</p>
 <pre><code class="language-js">// imports default export from other.js or other.mjs located in the same directory
 import func from &quot;./other&quot;;
 
-// imports named export PedType from types.js or types.mjs located in the CLEO/includes directory
+// imports named export PedType from types.js or types.mjs located in the cleo\includes directory
 import { PedType } from &quot;./includes/types&quot;;
 </code></pre>
 <h2 id="importing-json-files"><a class="header" href="#importing-json-files">Importing JSON files</a></h2>
@@ -1531,7 +1533,7 @@ var x = Object.create(null);
 <li><a href="using-memory.html#convenience-methods-with-fn-object">Convenience methods with Fn object</a></li>
 </ul>
 </li>
-<li><a href="using-memory.html#finding-memory-addresses-in-re3-and-revc">Finding Memory Addresses in re3 and reVC</a></li>
+<li><a href="using-memory.html#finding-memory-addresses">Finding Memory Addresses</a></li>
 <li><a href="using-memory.html#allocating-and-freeing-memory">Allocating and Freeing Memory</a></li>
 <li><a href="using-memory.html#watching-values">Watching Values</a></li>
 </ul>
@@ -1748,7 +1750,7 @@ myMethod(3000, 5000); // calls method 0x2345678 with arguments 3000 and 5000
 <pre><code class="language-js">var flag = Memory.Fn.CdeclU8(0x1234567)();
 </code></pre>
 <p>This code invokes a <code>cdecl</code> function at <code>0x1234567</code> with no arguments and stores the result as an 8-bit unsigned integer value.</p>
-<h3 id="finding-memory-addresses-in-re3-and-revc"><a class="header" href="#finding-memory-addresses-in-re3-and-revc">Finding Memory Addresses in re3 and reVC</a></h3>
+<h3 id="finding-memory-addresses"><a class="header" href="#finding-memory-addresses">Finding Memory Addresses</a></h3>
 <p>Since <code>re3</code> and <code>reVC</code> use address space layout randomization (ASLR) feature, it can be difficult to locate needed addresses. CLEO Redux provides a helper function <code>Memory.Translate</code> that accepts a name of the function or variable and returns its current address. If the requested symbol is not found, the result is 0.</p>
 <pre><code class="language-js">var addr = Memory.Translate(&quot;CTheScripts::MainScriptSize&quot;);
 
@@ -1757,7 +1759,7 @@ if (addr) {
   showTextBox(&quot;MainScriptSize = &quot; + Memory.ReadI32(addr, 0));
 }
 </code></pre>
-<p>At the moment <code>Memory.Translate</code> should only be used in <code>re3</code> and <code>reVC</code>. In other games you will be getting <code>0</code> as a result most of the time.</p>
+<p><code>Memory.Translate</code> works well on games with a PDB file (e.g. re3 or reVC). For any other build, supply your own <a href="./embedding.html#symbol-tables">symbol table</a> and translate from it.</p>
 <h3 id="allocating-and-freeing-memory"><a class="header" href="#allocating-and-freeing-memory">Allocating and Freeing Memory</a></h3>
 <p>To allocate a block of memory in the current process use <code>Memory.Allocate</code> method. It accepts the size of the block in bytes and returns the address of the allocated memory. Memory is guaranteed to be zero-initialized.</p>
 <pre><code class="language-js">var addr = Memory.Allocate(1024); // allocate 1KB of memory
@@ -2164,7 +2166,7 @@ Memory.Watch(
 <p>CLEO Redux supports all native commands provided by the game engine. You can find the list of all commands in the <a href="https://library.sannybuilder.com/#/sa_unreal">Sanny Builder library</a>.</p>
 <p>In addition to that, CLEO Redux adds <a href="https://library.sannybuilder.com/#/unknown_x64/script">new commands via plugins</a>.</p>
 <h3 id="how-do-i-know-what-commands-can-i-use-in-javascript"><a class="header" href="#how-do-i-know-what-commands-can-i-use-in-javascript">How do I know what commands can I use in JavaScript?</a></h3>
-<p>After each game run, CLEO generates a <code>.d.ts</code> file in the <code>CLEO\.config</code> directory. It's called <code>gta3.d.ts</code>, <code>vc.d.ts</code> or <code>sa.d.ts</code> depending on the game. This file lists all supported functions and methods that you can use in JavaScript code.</p>
+<p>After each game run, CLEO generates a <code>.d.ts</code> file in the <code>cleo\.config</code> directory. It's called <code>gta3.d.ts</code>, <code>vc.d.ts</code> or <code>sa.d.ts</code> depending on the game. This file lists all supported functions and methods that you can use in JavaScript code.</p>
 <p>To enable autocomplete in VS Code save your script file with <code>.ts</code> extension.</p>
 <h3 id="can-i-work-with-the-game-memory-or-call-the-game-functions"><a class="header" href="#can-i-work-with-the-game-memory-or-call-the-game-functions">Can I work with the game memory or call the game functions?</a></h3>
 <p>Yes, check the <a href="using-memory-64.html">Memory guide</a>.</p>
@@ -2226,7 +2228,7 @@ Memory.Watch(
 </ul>
 <h2 id="static-fxt-files"><a class="header" href="#static-fxt-files">Static FXT files</a></h2>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/ctsKy7WnY9o" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-<p>CLEO Redux can load and serve static text content. Create a new file with the <code>.fxt</code> extension and put it in the <code>CLEO\CLEO_TEXT</code> <a href="./cleo-directory.html">folder</a>. The file name can be any valid name.</p>
+<p>CLEO Redux can load and serve static text content. Create a new file with the <code>.fxt</code> extension and put it in the <code>cleo\cleo_text</code> <a href="./cleo-directory.html">folder</a>. The file name can be any valid name.</p>
 <p>Each FXT file contains a list of the key-value entries in the following format:</p>
 <pre><code>&lt;KEY1&gt; &lt;TEXT1&gt;
 &lt;KEY2&gt; &lt;TEXT2&gt;
@@ -2322,7 +2324,8 @@ Text.PrintHelp(&quot;MY_KEY&quot;); // this displays &quot;Text from FXT file&qu
 <li><a href="embedding.html#available-commands">Available Commands</a></li>
 <li><a href="embedding.html#manifest">Manifest</a>
 <ul>
-<li><a href="embedding.html#example">Example</a></li>
+<li><a href="embedding.html#symbol-tables">Symbol tables</a></li>
+<li><a href="embedding.html#examples">Examples</a></li>
 </ul>
 </li>
 </ul>
@@ -2338,19 +2341,15 @@ Text.PrintHelp(&quot;MY_KEY&quot;); // this displays &quot;Text from FXT file&qu
 <p>This is how it can be implemented in Rust:</p>
 <pre><code class="language-toml">[dependencies]
 ctor = &quot;0.1.21&quot;
-cleo_redux_sdk = &quot;^0.0.6&quot;
+cleo_redux_sdk = &quot;^0.0.15&quot;
 </code></pre>
 <pre><pre class="playground"><code class="language-rust">
 <span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
 </span>use ctor::*;
 
-#[cfg_attr(target_arch = &quot;x86&quot;, link(name = &quot;cleo_redux&quot;))]
-#[cfg_attr(target_arch = &quot;x86_64&quot;, link(name = &quot;cleo_redux64&quot;))]
-
 #[ctor]
 fn init() {
-    use cleo_redux_sdk;
     use std::{thread, time};
 
     // load CLEO scripts, FXT, enable file watcher
@@ -2378,12 +2377,14 @@ fn init() {
 <h2 id="available-commands"><a class="header" href="#available-commands">Available Commands</a></h2>
 <p>In the self-hosted mode CLEO Redux supports <a href="./api.html#cleo-redux-bindings">own bindings</a> and commands made with <a href="./using-sdk.html">SDK</a>. It uses command definitions for the Unknown host from Sanny Builder Library (available for <a href="https://library.sannybuilder.com/#/unknown_x86">32-bit</a> and <a href="https://library.sannybuilder.com/#/unknown_x64">64-bit</a>).</p>
 <p>You can use all standard JavaScript features. The list of available commands can be seen in the auto-generated file <code>.config/unknown.d.ts</code>.</p>
+<p>A plugin can also provide a bridge to translate JS commands into the format the host understands using custom <a href="./using-sdk.html#custom-command-backends">command backend</a>.</p>
 <h2 id="manifest"><a class="header" href="#manifest">Manifest</a></h2>
 <p>Manifest is a file with static configuration for the given host. Can be used with any host to override some default values. The configuration should be stored in <code>.config\manifest.json</code> with the following structure:</p>
 <pre><code class="language-json">{
     &quot;host&quot;: string,
     &quot;host_name&quot;: string,
-    &quot;compound&quot;: boolean
+    &quot;compound&quot;: boolean,
+    &quot;locator&quot;: string | string[]
 }
 </code></pre>
 <ul>
@@ -2400,7 +2401,39 @@ fn init() {
 <p><code>compound</code> defines whether the host uses <a href="./definitions.html">compound definitions</a>. By default the host uses definitions from the file matching <code>&lt;host&gt;.json</code>, e.g. <code>application.json</code>. This file should be provided by the person managing integration of CLEO Redux with the given host and placed in the <code>.config</code> folder.</p>
 <p>When <code>compound</code> is set to <code>true</code> the host also uses command definitions for the Unknown host (e.g. <code>unknown_x86.json</code>). If this file is missing CLEO downloads it from Sanny Builder Library.</p>
 </li>
+<li>
+<p><code>locator</code> lists <a href="embedding.html#symbol-tables">symbol tables</a> extending the built-in one. Accepts one path or an array of paths, relative to <code>.config</code> folder. Default value is <code>[&quot;*.gps&quot;]</code>. Files are read in list order. If duplicate symbols are found, the last one wins.</p>
+</li>
 </ul>
+<h3 id="symbol-tables"><a class="header" href="#symbol-tables">Symbol tables</a></h3>
+<p>A <code>.gps</code> file maps symbol names to addresses for the host. Tables are read once at startup, before any hooks are installed, so changing one requires a host restart.</p>
+<pre><code class="language-json">{
+  &quot;schema&quot;: 1,
+  &quot;host&quot;: {
+    &quot;version&quot;: &quot;1.0.113.21181&quot;,
+    &quot;size&quot;: 89497064
+  },
+  &quot;symbols&quot;: {
+    &quot;CGame::Process&quot;: &quot;1147810&quot;,
+    &quot;CHud::SetHelpMessage&quot;: &quot;E8 ?? ?? ?? ?? 48 83 C4 20&quot;,
+    &quot;CVehicle::ProcessControl&quot;: &quot;140A1B2C0&quot;
+  }
+}
+</code></pre>
+<ul>
+<li><code>schema</code> is the format version (currently <code>1</code>). A file written for a newer schema is still read; unknown fields are ignored.</li>
+<li><code>symbols</code> maps a symbol name to one of:
+<ul>
+<li>a hexadecimal <strong>offset</strong> from the image base (e.g. <code>&quot;1147810&quot;</code>),</li>
+<li>an <strong>absolute</strong> address (e.g. <code>&quot;140A1B2C0&quot;</code> - any value not below the image base is treated as absolute),</li>
+<li>a byte <strong>signature</strong> (e.g. <code>&quot;E8 ?? ?? ?? ??&quot;</code>) scanned in the main module.</li>
+</ul>
+</li>
+<li><code>host</code> is optional and defines a set of conditions for symbol table to be accepted: <code>name</code> (host name, e.g. <code>sa_unreal</code>), <code>version</code> (e.g. <code>1.0.113.21181</code>), <code>size</code> (executable size in bytes), <code>pattern</code> (a signature that must be found in the executable).</li>
+</ul>
+<p>A file that is not well-formed JSON, or that misses <code>schema</code>/<code>symbols</code>, is reported in the <a href="./log.html">log</a> and ignored as a whole. </p>
+<p><code>.gps</code> files are loaded on any host by default, drop them into <code>.config</code> folder to extend or overwrite the symbol table.</p>
+<p>To get an absolute address of a symbol from a script use <a href="./using-memory.html#finding-memory-addresses">Memory.Translate</a>. A plugin can resolve the same symbols with <a href="./using-sdk.html#lookup-of-game-symbols"><code>GetSymbolAddress</code></a>.</p>
 <h3 id="examples"><a class="header" href="#examples">Examples</a></h3>
 <p>Host: <a href="https://sannybuilder.com">Sanny Builder 4</a> (<code>sanny.exe</code>)</p>
 <pre><code class="language-json">{
@@ -2409,7 +2442,7 @@ fn init() {
   &quot;compound&quot;: true
 }
 </code></pre>
-<p><code>Sanny Builder 4\CLEO\.config</code> folder must contain <code>sanny.json</code> and <code>manifest.json</code> before the first run. The other files will be downloaded or generated automatically.</p>
+<p><code>Sanny Builder 4\cleo\.config</code> folder must contain <code>sanny.json</code> and <code>manifest.json</code> before the first run. The other files will be downloaded or generated automatically.</p>
 <pre><code class="language-json">{
   &quot;host&quot;: &quot;sa&quot;,
   &quot;host_name&quot;: &quot;GTA SA: My Custom Mod&quot;
@@ -2427,7 +2460,10 @@ fn init() {
 <li><a href="using-sdk.html#sdk-version">SDK Version</a></li>
 <li><a href="using-sdk.html#platforms-support">Platforms Support</a></li>
 <li><a href="using-sdk.html#plugin-lifetime">Plugin Lifetime</a></li>
+<li><a href="using-sdk.html#plugin-callbacks">Plugin Callbacks</a></li>
 <li><a href="using-sdk.html#path-resolution-convention">Path Resolution Convention</a></li>
+<li><a href="using-sdk.html#getting-a-directory-path">Getting a Directory Path</a></li>
+<li><a href="using-sdk.html#lookup-of-game-symbols">Lookup of Game Symbols</a></li>
 <li><a href="using-sdk.html#string-arguments">String Arguments</a></li>
 <li><a href="using-sdk.html#developing-new-commands">Developing New Commands</a>
 <ul>
@@ -2438,17 +2474,54 @@ fn init() {
 <li><a href="using-sdk.html#why-use-command-names-and-not-an-id-for-the-command-lookup">Why use command names and not an id for the command lookup?</a></li>
 </ul>
 </li>
+<li><a href="using-sdk.html#custom-command-backends">Custom command backends</a></li>
 </ul>
 </li>
 <li><a href="using-sdk.html#developing-file-loaders">Developing File Loaders</a></li>
 </ul>
 <h2 id="sdk-version"><a class="header" href="#sdk-version">SDK Version</a></h2>
-<p>The current version is <code>6</code>. Changes to SDK advance this number by one.</p>
+<p>The current version is <code>8</code>. Changes to SDK advance this number by one.</p>
 <h2 id="platforms-support"><a class="header" href="#platforms-support">Platforms Support</a></h2>
 <p>CLEO Redux provides SDK for both 32-bit and 64-bit games. There is one notable change between the two: on the 32-bit platform the SDK functions <code>GetIntParam</code> and <code>SetIntParam</code> operate on signed 32-bit numbers, whereas on the 64-bit platform they operate on signed 64-bit numbers (declared as the type <code>isize</code>).</p>
 <p>It's recommended for 64-bit plugins to have <code>64</code> in their names (e.g. <code>myplugin64.cleo</code>).</p>
 <h2 id="plugin-lifetime"><a class="header" href="#plugin-lifetime">Plugin Lifetime</a></h2>
-<p>Each plugin is a dynamic-link library (DLL) with the <code>.cleo</code> extension that must be placed in <code>CLEO\CLEO_PLUGINS</code>. CLEO Redux scans this directory on startup and loads all <code>.cleo</code> files using WinAPI's function <code>LoadLibrary</code>.</p>
+<p>Each plugin is a dynamic-link library (DLL) with the <code>.cleo</code> extension that must be placed in <code>cleo\cleo_plugins</code>. CLEO Redux scans this directory on startup and loads all <code>.cleo</code> files using WinAPI's function <code>LoadLibrary</code>.</p>
+<h2 id="plugin-callbacks"><a class="header" href="#plugin-callbacks">Plugin Callbacks</a></h2>
+<p>Besides commands and file loaders a plugin can subscribe to engine events with callback functions:</p>
+<table><thead><tr><th>Method</th><th>When it runs</th><th>Since</th></tr></thead><tbody>
+<tr><td><code>OnBeforeScripts</code> / <code>OnAfterScripts</code></td><td>on each main loop iteration, before and after scripts are executed</td><td>v4</td></tr>
+<tr><td><code>OnBeforeGameProcess</code> / <code>OnAfterGameProcess</code></td><td>on every game loop iteration, before and after the game processes a frame. Unlike the script callbacks they also run on frames where no script is executed, e.g. in the pause menu</td><td>v8</td></tr>
+<tr><td><code>OnRuntimeInit</code></td><td>on each runtime init: a new game, a saved game load, or a call to <code>RuntimeInit</code></td><td>v4</td></tr>
+<tr><td><code>OnShowTextBox</code></td><td>on a <code>ShowTextBox</code> call; providing a callback shadows the built-in implementation</td><td>v5</td></tr>
+</tbody></table>
+<p>Availability depends on the host. <code>OnBeforeGameProcess</code> and <code>OnAfterGameProcess</code> are fired only for the <a href="./introduction.html#supported-releases">supported games</a>. On a <a href="./embedding.html#manifest">manifest</a> or unknown host they never fire: that host drives the runtime itself with <code>RuntimeInit</code> and <code>RuntimeNextTick</code> (see <a href="./embedding.html#manually-controlling-the-runtime">Embedding</a>), and <code>OnBeforeScripts</code>, <code>OnAfterScripts</code>, <code>OnRuntimeInit</code> and <code>OnShowTextBox</code> keep working there. The <code>is_paused</code> and <code>is_restarting</code> flags are derived from the game's own pause timer (<code>CTimer</code>), so they are meaningful only where that game loop hook exists; a host driven through the SDK has to track the pause state itself.</p>
+<p><code>OnBeforeScripts</code>, <code>OnAfterScripts</code>, <code>OnBeforeGameProcess</code> and <code>OnAfterGameProcess</code> receive the current time in milliseconds and the time step (the value added to the <code>TIMERA</code>/<code>TIMERB</code> variables). The game process callbacks also receive <code>is_paused</code> and <code>is_restarting</code> flags. <code>is_paused</code> mirrors <code>CTimer::m_UserPause || CTimer::m_CodePause</code>; <code>is_restarting</code> is true while the runtime is being (re)initialized.</p>
+<pre><code class="language-cpp">void OnAfterGameProcessTick(unsigned int time, int time_step, bool is_paused, bool is_restarting) {
+    if (!is_paused) {
+        // the game has processed this frame
+    }
+}
+
+class MyPlugin {
+public:
+    MyPlugin() {
+        OnAfterGameProcess(&amp;OnAfterGameProcessTick);
+    }
+} MyPlugin;
+</code></pre>
+<pre><pre class="playground"><code class="language-rust">
+<span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>extern &quot;C&quot; fn on_after_game_process(time: u32, time_step: i32, is_paused: bool, is_restarting: bool) {
+    // ...
+}
+
+#[ctor]
+fn init() {
+    cleo_redux_sdk::on_after_game_process(on_after_game_process);
+}
+<span class="boring">}
+</span></code></pre></pre>
 <h2 id="path-resolution-convention"><a class="header" href="#path-resolution-convention">Path Resolution Convention</a></h2>
 <p>String arguments representing a path to the directory or file must be normalized using SDK's function <code>ResolvePath</code>. This function takes a path and returns the absolute path resolved according to the following rules:</p>
 <ul>
@@ -2458,8 +2531,8 @@ fn init() {
 <li>
 <p>a path starting with <code>CLEO/</code> or <code>CLEO\\</code> gets resolved relative to the <a href="./cleo-directory.html">CLEO directory</a> which is either</p>
 <ul>
-<li><code>{game}\CLEO</code> or</li>
-<li><code>{user}\AppData\Roaming\CLEO Redux\CLEO</code></li>
+<li><code>{game}\cleo</code> or</li>
+<li><code>{user}\AppData\Roaming\CLEO Redux\cleo</code></li>
 </ul>
 </li>
 <li>
@@ -2476,6 +2549,26 @@ fn init() {
 <p>all other paths get resolved relative to the current working directory (the game directory)</p>
 </li>
 </ul>
+<h2 id="getting-a-directory-path"><a class="header" href="#getting-a-directory-path">Getting a Directory Path</a></h2>
+<p><code>GetDirectoryPath(dir, dest)</code> writes an absolute path to the buffer <code>dest</code> as a null-terminated UTF-8 string. The buffer needs to be large enough to hold the path (for example <code>MAX_PATH</code> bytes). <code>dir</code> is one of the <code>Directory</code> values:</p>
+<table><thead><tr><th>Value</th><th>Path</th></tr></thead><tbody>
+<tr><td><code>Directory::CLEO</code></td><td>the <a href="./cleo-directory.html">CLEO directory</a></td></tr>
+<tr><td><code>Directory::CONFIG</code></td><td><code>cleo\.config</code></td></tr>
+<tr><td><code>Directory::TEXT</code></td><td><code>cleo\cleo_text</code></td></tr>
+<tr><td><code>Directory::PLUGINS</code></td><td><code>cleo\cleo_plugins</code></td></tr>
+<tr><td><code>Directory::CWD</code></td><td>the current working directory (normally the game directory)</td></tr>
+<tr><td><code>Directory::HOST</code></td><td>the host root directory</td></tr>
+<tr><td><code>Directory::ASI</code></td><td>the directory <code>cleo_redux.asi</code> / <code>cleo_redux64.asi</code> was loaded from (since SDK v8). An ASI loader may put the file into a subfolder, so it may differ from <code>HOST</code>.</td></tr>
+</tbody></table>
+<pre><code class="language-cpp">char asi[MAX_PATH] = {0};
+GetDirectoryPath(Directory::ASI, asi);
+</code></pre>
+<p>In Rust use <code>cleo_redux_sdk::get_directory_path(Directory::ASI)</code> which returns a <code>PathBuf</code>.</p>
+<h2 id="lookup-of-game-symbols"><a class="header" href="#lookup-of-game-symbols">Lookup of Game Symbols</a></h2>
+<p><code>GetSymbolAddress(name)</code> returns the address of a symbol from the built-in symbol table or from the host's <a href="./embedding.html#symbol-tables">symbol tables</a>. It returns <code>0</code> when the symbol is not found.</p>
+<p>The name follows the same rules as <code>Memory.Translate</code> (<a href="./using-memory.html#finding-memory-addresses">Finding Memory Addresses</a>): a plain name resolves to the absolute address of the symbol, whereas a name with the <code>*</code> prefix is a pointer symbol that resolves to the value stored at that address.</p>
+<pre><code class="language-cpp">auto addr = GetSymbolAddress(&quot;CGame::Process&quot;);
+</code></pre>
 <h2 id="string-arguments"><a class="header" href="#string-arguments">String Arguments</a></h2>
 <p>Strings passed in and out of the SDK methods are UTF-8 encoded.</p>
 <p>If the script uses an integer value where a string is expected SDK treats this number as a pointer to a null-terminated UTF-8 character sequence to read, or to a large enough buffer to store the result to:</p>
@@ -2495,6 +2588,26 @@ fn init() {
 <p>Opcodes get assigned to new commands in Sanny Builder Library based on the availability, similarity with existing commands in other games, and other factors. To claim an opcode reach out to Sanny Builder Library maintainers <a href="https://github.com/sannybuilder/library/issues">on GitHub</a>.</p>
 <h4 id="why-use-command-names-and-not-an-id-for-the-command-lookup"><a class="header" href="#why-use-command-names-and-not-an-id-for-the-command-lookup">Why use command names and not an id for the command lookup?</a></h4>
 <p>One of the common issues with CLEO Library plugins was that commands authored by different people often had id collisions. If two plugins add commands with the same id, it is impossible to use them both. Using string names minimizes the collisions with custom plugins as well as with native opcodes. The library's definitions ensure each command claims only an available id. Also it helps to track and document plugins in a single place.</p>
+<h3 id="custom-command-backends"><a class="header" href="#custom-command-backends">Custom command backends</a></h3>
+<p>Available since SDK v8. <code>RegisterJitBackend(host_name, backend)</code> registers a custom backend responsible for translating input commands into the host's expected format. It suits hosts that CLEO does not support out-of-the-box. See the <a href="https://github.com/x87/CLEO-Redux-Witcher3">example backend</a> for The Witcher 3.</p>
+<ul>
+<li>the backend owns every command of that host and takes precedence over commands registered with <code>RegisterCommand</code></li>
+<li><code>host_name</code> is the name of the host the backend serves</li>
+<li>register the backend once, early in the plugin's lifetime; the <code>CleoJitBackend</code> struct must stay valid for the lifetime of the process</li>
+<li><code>abi_version</code> must match the value the running build expects (currently <code>1</code>)</li>
+</ul>
+<p>The backend is a vtable of callbacks. CLEO calls <code>create</code> for every command invocation and <code>destroy</code> once that invocation is over:</p>
+<table><thead><tr><th>Callback</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>create(command)</code></td><td>returns the state for this invocation. The <code>CleoCommand</code> pointer is borrowed and valid only for the duration of this call</td></tr>
+<tr><td><code>destroy(state)</code></td><td>releases the state</td></tr>
+<tr><td><code>input_int</code>, <code>input_float</code>, <code>input_string</code>, <code>input_vector</code>, <code>input_global_var</code></td><td>receive the input values of the command</td></tr>
+<tr><td><code>before_alloc</code>, <code>alloc_int</code>, <code>alloc_float</code>, <code>alloc_string</code>, <code>alloc_vector</code></td><td>announce the result slots before <code>execute</code>, one <code>alloc_*</code> per declared output, with the declared type (a vector output also passes its size)</td></tr>
+<tr><td><code>end_of_arguments</code></td><td>terminates a variadic argument list. CLEO calls it only for commands with variadic inputs or outputs, after the result slots are announced</td></tr>
+<tr><td><code>execute(state, command_name)</code></td><td>runs the command and returns a <code>HandlerResult</code></td></tr>
+<tr><td><code>get_int</code>, <code>get_float</code>, <code>get_string</code>, <code>get_handle</code></td><td>return a result by its index; <code>get_string</code> copies the value into <code>dest</code> (at most <code>max_len</code> bytes)</td></tr>
+</tbody></table>
+<p><code>create</code> receives a <code>CleoCommand</code> with the command <code>name</code>, the <code>member</code> it maps to, the <code>is_static</code> and <code>is_condition</code> flags, and the declared <code>inputs</code> and <code>outputs</code>. This information is sourced from the <a href="./definitions.html">command definition file</a>.</p>
+<p>The exact contract of every callback is described by the comments in <a href="https://github.com/cleolibrary/CLEO-Redux/blob/master/SDK/cleo_redux_sdk.h"><code>cleo_redux_sdk.h</code></a>.</p>
 <h2 id="developing-file-loaders"><a class="header" href="#developing-file-loaders">Developing File Loaders</a></h2>
 <p>A plugin can associate itself with a particular <a href="https://en.wikipedia.org/wiki/Glob_(programming)">glob pattern</a> (or in other words a file name with wildcard characters in it, e.g. <code>*.txt</code>) and provide a handler to be called when a script <a href="./imports.html">imports</a> a file matching the pattern.</p>
 <p>The glob pattern can be used to match an arbitrary file name using wildcards to represent any characters (<code>*.pak*</code> would match <code>1.pak1</code>, <code>2.pak1</code>, <code>3.pak3</code>, etc) or a specific file name (<code>gta.dat</code> would match only a <code>gta.dat</code> file). Be mindful about using wildcards to avoid matching unnecessary files. The plugin can associate itself with many globs (for example TextLoader uses <code>*.txt</code> and <code>*.text</code>), but it's recommended to support only related formats in one plugin.</p>
@@ -2570,7 +2683,7 @@ public:
 </code></pre>
 <ul>
 <li>
-<p>compile the project and place <code>.cleo</code> file to the <a href="./installation-plugins.html"><code>CLEO_PLUGINS</code></a> folder.</p>
+<p>compile the project and place <code>.cleo</code> file to the <a href="./installation-plugins.html"><code>cleo_plugins</code></a> folder.</p>
 </li>
 <li>
 <p>add command definition in the JSON file for the target game (e.g. <code>gta3.json</code> for GTA III or <code>unknown_x86.json</code> for an Unknown (x86) host). Each <code>GetXXXParam</code>/<code>SetXXXParam</code> should be paired with an input or output in the command definition</p>
@@ -2598,12 +2711,26 @@ public:
 <pre><code class="language-js">var result = native(&quot;INT_ADD&quot;, 10, 20); // 30
 </code></pre>
 <h2 id="example"><a class="header" href="#example">Example</a></h2>
-<p>See the <a href="https://library.sannybuilder.com/#/sa_unreal/classes/IniFile"><code>IniFiles</code></a> plugin that includes a complete project for Visual Studio 2019.</p>
+<p>See the <a href="https://github.com/cleolibrary/CLEO-Redux/tree/master/plugins/IniFiles">IniFiles</a> plugin that includes a complete project for Visual Studio 2019.</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="rust-sdk"><a class="header" href="#rust-sdk">Rust SDK</a></h1>
 <p>Rust SDK uses similar to C++ interface with some extra wrapping methods to allow easily convert between C and Rust types. The header file is available as a <a href="https://crates.io/crates/cleo_redux_sdk">crate</a> on crates.io. See the documentation <a href="https://docs.rs/cleo_redux_sdk/latest/">here</a>.</p>
+<p>The crate already declares the native dependency on <code>cleo_redux.lib</code> (32-bit) or <code>cleo_redux64.lib</code> (64-bit), so a plugin only has to add <code>cleo_redux_sdk</code> to its dependencies.</p>
+<h2 id="linking"><a class="header" href="#linking">Linking</a></h2>
+<p>Download <a href="https://github.com/cleolibrary/CLEO-Redux/blob/master/SDK/cleo_redux.lib?raw=true"><code>cleo_redux.lib</code></a> and <a href="https://github.com/cleolibrary/CLEO-Redux/blob/master/SDK/cleo_redux64.lib?raw=true"><code>cleo_redux64.lib</code></a> (both live in the <a href="https://github.com/cleolibrary/CLEO-Redux/tree/master/SDK"><code>SDK</code></a> folder) and put that folder on the linker's search path with <code>-L</code>:</p>
+<pre><code class="language-toml"># .cargo/config.toml
+[build]
+target = &quot;i686-pc-windows-msvc&quot; # or &quot;x86_64-pc-windows-msvc&quot;
+
+[target.i686-pc-windows-msvc]
+rustflags = [
+    &quot;-C&quot;, &quot;target-feature=+crt-static&quot;,
+    &quot;-C&quot;, &quot;link-arg=/OUT:build/MyPlugin.cleo&quot;,
+    &quot;-L&quot;, &quot;../../SDK&quot;
+]
+</code></pre>
+<p>Relative <code>-L</code> paths are resolved from the package directory.</p>
 <h2 id="example-1"><a class="header" href="#example-1">Example</a></h2>
-<p>See the <code>Input</code> plugin. It adds a bunch of new commands to check or emulate keyboard and mouse input. 
-https://github.com/cleolibrary/CLEO-Redux/tree/master/plugins/Input</p>
+<p>See the <a href="https://github.com/cleolibrary/CLEO-Redux/tree/master/plugins/Input">Input</a> plugin. It adds a bunch of new commands to check or emulate keyboard and mouse input. </p>
 
                     </main>
 

@@ -146,7 +146,10 @@
 <li><a href="#sdk-version">SDK Version</a></li>
 <li><a href="#platforms-support">Platforms Support</a></li>
 <li><a href="#plugin-lifetime">Plugin Lifetime</a></li>
+<li><a href="#plugin-callbacks">Plugin Callbacks</a></li>
 <li><a href="#path-resolution-convention">Path Resolution Convention</a></li>
+<li><a href="#getting-a-directory-path">Getting a Directory Path</a></li>
+<li><a href="#lookup-of-game-symbols">Lookup of Game Symbols</a></li>
 <li><a href="#string-arguments">String Arguments</a></li>
 <li><a href="#developing-new-commands">Developing New Commands</a>
 <ul>
@@ -157,17 +160,54 @@
 <li><a href="#why-use-command-names-and-not-an-id-for-the-command-lookup">Why use command names and not an id for the command lookup?</a></li>
 </ul>
 </li>
+<li><a href="#custom-command-backends">Custom command backends</a></li>
 </ul>
 </li>
 <li><a href="#developing-file-loaders">Developing File Loaders</a></li>
 </ul>
 <h2 id="sdk-version"><a class="header" href="#sdk-version">SDK Version</a></h2>
-<p>The current version is <code>6</code>. Changes to SDK advance this number by one.</p>
+<p>The current version is <code>8</code>. Changes to SDK advance this number by one.</p>
 <h2 id="platforms-support"><a class="header" href="#platforms-support">Platforms Support</a></h2>
 <p>CLEO Redux provides SDK for both 32-bit and 64-bit games. There is one notable change between the two: on the 32-bit platform the SDK functions <code>GetIntParam</code> and <code>SetIntParam</code> operate on signed 32-bit numbers, whereas on the 64-bit platform they operate on signed 64-bit numbers (declared as the type <code>isize</code>).</p>
 <p>It's recommended for 64-bit plugins to have <code>64</code> in their names (e.g. <code>myplugin64.cleo</code>).</p>
 <h2 id="plugin-lifetime"><a class="header" href="#plugin-lifetime">Plugin Lifetime</a></h2>
-<p>Each plugin is a dynamic-link library (DLL) with the <code>.cleo</code> extension that must be placed in <code>CLEO\CLEO_PLUGINS</code>. CLEO Redux scans this directory on startup and loads all <code>.cleo</code> files using WinAPI's function <code>LoadLibrary</code>.</p>
+<p>Each plugin is a dynamic-link library (DLL) with the <code>.cleo</code> extension that must be placed in <code>cleo\cleo_plugins</code>. CLEO Redux scans this directory on startup and loads all <code>.cleo</code> files using WinAPI's function <code>LoadLibrary</code>.</p>
+<h2 id="plugin-callbacks"><a class="header" href="#plugin-callbacks">Plugin Callbacks</a></h2>
+<p>Besides commands and file loaders a plugin can subscribe to engine events with callback functions:</p>
+<table><thead><tr><th>Method</th><th>When it runs</th><th>Since</th></tr></thead><tbody>
+<tr><td><code>OnBeforeScripts</code> / <code>OnAfterScripts</code></td><td>on each main loop iteration, before and after scripts are executed</td><td>v4</td></tr>
+<tr><td><code>OnBeforeGameProcess</code> / <code>OnAfterGameProcess</code></td><td>on every game loop iteration, before and after the game processes a frame. Unlike the script callbacks they also run on frames where no script is executed, e.g. in the pause menu</td><td>v8</td></tr>
+<tr><td><code>OnRuntimeInit</code></td><td>on each runtime init: a new game, a saved game load, or a call to <code>RuntimeInit</code></td><td>v4</td></tr>
+<tr><td><code>OnShowTextBox</code></td><td>on a <code>ShowTextBox</code> call; providing a callback shadows the built-in implementation</td><td>v5</td></tr>
+</tbody></table>
+<p>Availability depends on the host. <code>OnBeforeGameProcess</code> and <code>OnAfterGameProcess</code> are fired only for the <a href="./introduction.html#supported-releases">supported games</a>. On a <a href="./embedding.html#manifest">manifest</a> or unknown host they never fire: that host drives the runtime itself with <code>RuntimeInit</code> and <code>RuntimeNextTick</code> (see <a href="./embedding.html#manually-controlling-the-runtime">Embedding</a>), and <code>OnBeforeScripts</code>, <code>OnAfterScripts</code>, <code>OnRuntimeInit</code> and <code>OnShowTextBox</code> keep working there. The <code>is_paused</code> and <code>is_restarting</code> flags are derived from the game's own pause timer (<code>CTimer</code>), so they are meaningful only where that game loop hook exists; a host driven through the SDK has to track the pause state itself.</p>
+<p><code>OnBeforeScripts</code>, <code>OnAfterScripts</code>, <code>OnBeforeGameProcess</code> and <code>OnAfterGameProcess</code> receive the current time in milliseconds and the time step (the value added to the <code>TIMERA</code>/<code>TIMERB</code> variables). The game process callbacks also receive <code>is_paused</code> and <code>is_restarting</code> flags. <code>is_paused</code> mirrors <code>CTimer::m_UserPause || CTimer::m_CodePause</code>; <code>is_restarting</code> is true while the runtime is being (re)initialized.</p>
+<pre><code class="language-cpp">void OnAfterGameProcessTick(unsigned int time, int time_step, bool is_paused, bool is_restarting) {
+    if (!is_paused) {
+        // the game has processed this frame
+    }
+}
+
+class MyPlugin {
+public:
+    MyPlugin() {
+        OnAfterGameProcess(&amp;OnAfterGameProcessTick);
+    }
+} MyPlugin;
+</code></pre>
+<pre><pre class="playground"><code class="language-rust">
+<span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>extern &quot;C&quot; fn on_after_game_process(time: u32, time_step: i32, is_paused: bool, is_restarting: bool) {
+    // ...
+}
+
+#[ctor]
+fn init() {
+    cleo_redux_sdk::on_after_game_process(on_after_game_process);
+}
+<span class="boring">}
+</span></code></pre></pre>
 <h2 id="path-resolution-convention"><a class="header" href="#path-resolution-convention">Path Resolution Convention</a></h2>
 <p>String arguments representing a path to the directory or file must be normalized using SDK's function <code>ResolvePath</code>. This function takes a path and returns the absolute path resolved according to the following rules:</p>
 <ul>
@@ -177,8 +217,8 @@
 <li>
 <p>a path starting with <code>CLEO/</code> or <code>CLEO\\</code> gets resolved relative to the <a href="./cleo-directory.html">CLEO directory</a> which is either</p>
 <ul>
-<li><code>{game}\CLEO</code> or</li>
-<li><code>{user}\AppData\Roaming\CLEO Redux\CLEO</code></li>
+<li><code>{game}\cleo</code> or</li>
+<li><code>{user}\AppData\Roaming\CLEO Redux\cleo</code></li>
 </ul>
 </li>
 <li>
@@ -195,6 +235,26 @@
 <p>all other paths get resolved relative to the current working directory (the game directory)</p>
 </li>
 </ul>
+<h2 id="getting-a-directory-path"><a class="header" href="#getting-a-directory-path">Getting a Directory Path</a></h2>
+<p><code>GetDirectoryPath(dir, dest)</code> writes an absolute path to the buffer <code>dest</code> as a null-terminated UTF-8 string. The buffer needs to be large enough to hold the path (for example <code>MAX_PATH</code> bytes). <code>dir</code> is one of the <code>Directory</code> values:</p>
+<table><thead><tr><th>Value</th><th>Path</th></tr></thead><tbody>
+<tr><td><code>Directory::CLEO</code></td><td>the <a href="./cleo-directory.html">CLEO directory</a></td></tr>
+<tr><td><code>Directory::CONFIG</code></td><td><code>cleo\.config</code></td></tr>
+<tr><td><code>Directory::TEXT</code></td><td><code>cleo\cleo_text</code></td></tr>
+<tr><td><code>Directory::PLUGINS</code></td><td><code>cleo\cleo_plugins</code></td></tr>
+<tr><td><code>Directory::CWD</code></td><td>the current working directory (normally the game directory)</td></tr>
+<tr><td><code>Directory::HOST</code></td><td>the host root directory</td></tr>
+<tr><td><code>Directory::ASI</code></td><td>the directory <code>cleo_redux.asi</code> / <code>cleo_redux64.asi</code> was loaded from (since SDK v8). An ASI loader may put the file into a subfolder, so it may differ from <code>HOST</code>.</td></tr>
+</tbody></table>
+<pre><code class="language-cpp">char asi[MAX_PATH] = {0};
+GetDirectoryPath(Directory::ASI, asi);
+</code></pre>
+<p>In Rust use <code>cleo_redux_sdk::get_directory_path(Directory::ASI)</code> which returns a <code>PathBuf</code>.</p>
+<h2 id="lookup-of-game-symbols"><a class="header" href="#lookup-of-game-symbols">Lookup of Game Symbols</a></h2>
+<p><code>GetSymbolAddress(name)</code> returns the address of a symbol from the built-in symbol table or from the host's <a href="./embedding.html#symbol-tables">symbol tables</a>. It returns <code>0</code> when the symbol is not found.</p>
+<p>The name follows the same rules as <code>Memory.Translate</code> (<a href="./using-memory.html#finding-memory-addresses">Finding Memory Addresses</a>): a plain name resolves to the absolute address of the symbol, whereas a name with the <code>*</code> prefix is a pointer symbol that resolves to the value stored at that address.</p>
+<pre><code class="language-cpp">auto addr = GetSymbolAddress(&quot;CGame::Process&quot;);
+</code></pre>
 <h2 id="string-arguments"><a class="header" href="#string-arguments">String Arguments</a></h2>
 <p>Strings passed in and out of the SDK methods are UTF-8 encoded.</p>
 <p>If the script uses an integer value where a string is expected SDK treats this number as a pointer to a null-terminated UTF-8 character sequence to read, or to a large enough buffer to store the result to:</p>
@@ -214,6 +274,26 @@
 <p>Opcodes get assigned to new commands in Sanny Builder Library based on the availability, similarity with existing commands in other games, and other factors. To claim an opcode reach out to Sanny Builder Library maintainers <a href="https://github.com/sannybuilder/library/issues">on GitHub</a>.</p>
 <h4 id="why-use-command-names-and-not-an-id-for-the-command-lookup"><a class="header" href="#why-use-command-names-and-not-an-id-for-the-command-lookup">Why use command names and not an id for the command lookup?</a></h4>
 <p>One of the common issues with CLEO Library plugins was that commands authored by different people often had id collisions. If two plugins add commands with the same id, it is impossible to use them both. Using string names minimizes the collisions with custom plugins as well as with native opcodes. The library's definitions ensure each command claims only an available id. Also it helps to track and document plugins in a single place.</p>
+<h3 id="custom-command-backends"><a class="header" href="#custom-command-backends">Custom command backends</a></h3>
+<p>Available since SDK v8. <code>RegisterJitBackend(host_name, backend)</code> registers a custom backend responsible for translating input commands into the host's expected format. It suits hosts that CLEO does not support out-of-the-box. See the <a href="https://github.com/x87/CLEO-Redux-Witcher3">example backend</a> for The Witcher 3.</p>
+<ul>
+<li>the backend owns every command of that host and takes precedence over commands registered with <code>RegisterCommand</code></li>
+<li><code>host_name</code> is the name of the host the backend serves</li>
+<li>register the backend once, early in the plugin's lifetime; the <code>CleoJitBackend</code> struct must stay valid for the lifetime of the process</li>
+<li><code>abi_version</code> must match the value the running build expects (currently <code>1</code>)</li>
+</ul>
+<p>The backend is a vtable of callbacks. CLEO calls <code>create</code> for every command invocation and <code>destroy</code> once that invocation is over:</p>
+<table><thead><tr><th>Callback</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>create(command)</code></td><td>returns the state for this invocation. The <code>CleoCommand</code> pointer is borrowed and valid only for the duration of this call</td></tr>
+<tr><td><code>destroy(state)</code></td><td>releases the state</td></tr>
+<tr><td><code>input_int</code>, <code>input_float</code>, <code>input_string</code>, <code>input_vector</code>, <code>input_global_var</code></td><td>receive the input values of the command</td></tr>
+<tr><td><code>before_alloc</code>, <code>alloc_int</code>, <code>alloc_float</code>, <code>alloc_string</code>, <code>alloc_vector</code></td><td>announce the result slots before <code>execute</code>, one <code>alloc_*</code> per declared output, with the declared type (a vector output also passes its size)</td></tr>
+<tr><td><code>end_of_arguments</code></td><td>terminates a variadic argument list. CLEO calls it only for commands with variadic inputs or outputs, after the result slots are announced</td></tr>
+<tr><td><code>execute(state, command_name)</code></td><td>runs the command and returns a <code>HandlerResult</code></td></tr>
+<tr><td><code>get_int</code>, <code>get_float</code>, <code>get_string</code>, <code>get_handle</code></td><td>return a result by its index; <code>get_string</code> copies the value into <code>dest</code> (at most <code>max_len</code> bytes)</td></tr>
+</tbody></table>
+<p><code>create</code> receives a <code>CleoCommand</code> with the command <code>name</code>, the <code>member</code> it maps to, the <code>is_static</code> and <code>is_condition</code> flags, and the declared <code>inputs</code> and <code>outputs</code>. This information is sourced from the <a href="./definitions.html">command definition file</a>.</p>
+<p>The exact contract of every callback is described by the comments in <a href="https://github.com/cleolibrary/CLEO-Redux/blob/master/SDK/cleo_redux_sdk.h"><code>cleo_redux_sdk.h</code></a>.</p>
 <h2 id="developing-file-loaders"><a class="header" href="#developing-file-loaders">Developing File Loaders</a></h2>
 <p>A plugin can associate itself with a particular <a href="https://en.wikipedia.org/wiki/Glob_(programming)">glob pattern</a> (or in other words a file name with wildcard characters in it, e.g. <code>*.txt</code>) and provide a handler to be called when a script <a href="./imports.html">imports</a> a file matching the pattern.</p>
 <p>The glob pattern can be used to match an arbitrary file name using wildcards to represent any characters (<code>*.pak*</code> would match <code>1.pak1</code>, <code>2.pak1</code>, <code>3.pak3</code>, etc) or a specific file name (<code>gta.dat</code> would match only a <code>gta.dat</code> file). Be mindful about using wildcards to avoid matching unnecessary files. The plugin can associate itself with many globs (for example TextLoader uses <code>*.txt</code> and <code>*.text</code>), but it's recommended to support only related formats in one plugin.</p>

@@ -153,7 +153,8 @@
 <li><a href="#available-commands">Available Commands</a></li>
 <li><a href="#manifest">Manifest</a>
 <ul>
-<li><a href="#example">Example</a></li>
+<li><a href="#symbol-tables">Symbol tables</a></li>
+<li><a href="#examples">Examples</a></li>
 </ul>
 </li>
 </ul>
@@ -169,19 +170,15 @@
 <p>This is how it can be implemented in Rust:</p>
 <pre><code class="language-toml">[dependencies]
 ctor = &quot;0.1.21&quot;
-cleo_redux_sdk = &quot;^0.0.6&quot;
+cleo_redux_sdk = &quot;^0.0.15&quot;
 </code></pre>
 <pre><pre class="playground"><code class="language-rust">
 <span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
 </span>use ctor::*;
 
-#[cfg_attr(target_arch = &quot;x86&quot;, link(name = &quot;cleo_redux&quot;))]
-#[cfg_attr(target_arch = &quot;x86_64&quot;, link(name = &quot;cleo_redux64&quot;))]
-
 #[ctor]
 fn init() {
-    use cleo_redux_sdk;
     use std::{thread, time};
 
     // load CLEO scripts, FXT, enable file watcher
@@ -209,12 +206,14 @@ fn init() {
 <h2 id="available-commands"><a class="header" href="#available-commands">Available Commands</a></h2>
 <p>In the self-hosted mode CLEO Redux supports <a href="./api.html#cleo-redux-bindings">own bindings</a> and commands made with <a href="./using-sdk.html">SDK</a>. It uses command definitions for the Unknown host from Sanny Builder Library (available for <a href="https://library.sannybuilder.com/#/unknown_x86">32-bit</a> and <a href="https://library.sannybuilder.com/#/unknown_x64">64-bit</a>).</p>
 <p>You can use all standard JavaScript features. The list of available commands can be seen in the auto-generated file <code>.config/unknown.d.ts</code>.</p>
+<p>A plugin can also provide a bridge to translate JS commands into the format the host understands using custom <a href="./using-sdk.html#custom-command-backends">command backend</a>.</p>
 <h2 id="manifest"><a class="header" href="#manifest">Manifest</a></h2>
 <p>Manifest is a file with static configuration for the given host. Can be used with any host to override some default values. The configuration should be stored in <code>.config\manifest.json</code> with the following structure:</p>
 <pre><code class="language-json">{
     &quot;host&quot;: string,
     &quot;host_name&quot;: string,
-    &quot;compound&quot;: boolean
+    &quot;compound&quot;: boolean,
+    &quot;locator&quot;: string | string[]
 }
 </code></pre>
 <ul>
@@ -231,7 +230,39 @@ fn init() {
 <p><code>compound</code> defines whether the host uses <a href="./definitions.html">compound definitions</a>. By default the host uses definitions from the file matching <code>&lt;host&gt;.json</code>, e.g. <code>application.json</code>. This file should be provided by the person managing integration of CLEO Redux with the given host and placed in the <code>.config</code> folder.</p>
 <p>When <code>compound</code> is set to <code>true</code> the host also uses command definitions for the Unknown host (e.g. <code>unknown_x86.json</code>). If this file is missing CLEO downloads it from Sanny Builder Library.</p>
 </li>
+<li>
+<p><code>locator</code> lists <a href="#symbol-tables">symbol tables</a> extending the built-in one. Accepts one path or an array of paths, relative to <code>.config</code> folder. Default value is <code>[&quot;*.gps&quot;]</code>. Files are read in list order. If duplicate symbols are found, the last one wins.</p>
+</li>
 </ul>
+<h3 id="symbol-tables"><a class="header" href="#symbol-tables">Symbol tables</a></h3>
+<p>A <code>.gps</code> file maps symbol names to addresses for the host. Tables are read once at startup, before any hooks are installed, so changing one requires a host restart.</p>
+<pre><code class="language-json">{
+  &quot;schema&quot;: 1,
+  &quot;host&quot;: {
+    &quot;version&quot;: &quot;1.0.113.21181&quot;,
+    &quot;size&quot;: 89497064
+  },
+  &quot;symbols&quot;: {
+    &quot;CGame::Process&quot;: &quot;1147810&quot;,
+    &quot;CHud::SetHelpMessage&quot;: &quot;E8 ?? ?? ?? ?? 48 83 C4 20&quot;,
+    &quot;CVehicle::ProcessControl&quot;: &quot;140A1B2C0&quot;
+  }
+}
+</code></pre>
+<ul>
+<li><code>schema</code> is the format version (currently <code>1</code>). A file written for a newer schema is still read; unknown fields are ignored.</li>
+<li><code>symbols</code> maps a symbol name to one of:
+<ul>
+<li>a hexadecimal <strong>offset</strong> from the image base (e.g. <code>&quot;1147810&quot;</code>),</li>
+<li>an <strong>absolute</strong> address (e.g. <code>&quot;140A1B2C0&quot;</code> - any value not below the image base is treated as absolute),</li>
+<li>a byte <strong>signature</strong> (e.g. <code>&quot;E8 ?? ?? ?? ??&quot;</code>) scanned in the main module.</li>
+</ul>
+</li>
+<li><code>host</code> is optional and defines a set of conditions for symbol table to be accepted: <code>name</code> (host name, e.g. <code>sa_unreal</code>), <code>version</code> (e.g. <code>1.0.113.21181</code>), <code>size</code> (executable size in bytes), <code>pattern</code> (a signature that must be found in the executable).</li>
+</ul>
+<p>A file that is not well-formed JSON, or that misses <code>schema</code>/<code>symbols</code>, is reported in the <a href="./log.html">log</a> and ignored as a whole. </p>
+<p><code>.gps</code> files are loaded on any host by default, drop them into <code>.config</code> folder to extend or overwrite the symbol table.</p>
+<p>To get an absolute address of a symbol from a script use <a href="./using-memory.html#finding-memory-addresses">Memory.Translate</a>. A plugin can resolve the same symbols with <a href="./using-sdk.html#lookup-of-game-symbols"><code>GetSymbolAddress</code></a>.</p>
 <h3 id="examples"><a class="header" href="#examples">Examples</a></h3>
 <p>Host: <a href="https://sannybuilder.com">Sanny Builder 4</a> (<code>sanny.exe</code>)</p>
 <pre><code class="language-json">{
@@ -240,7 +271,7 @@ fn init() {
   &quot;compound&quot;: true
 }
 </code></pre>
-<p><code>Sanny Builder 4\CLEO\.config</code> folder must contain <code>sanny.json</code> and <code>manifest.json</code> before the first run. The other files will be downloaded or generated automatically.</p>
+<p><code>Sanny Builder 4\cleo\.config</code> folder must contain <code>sanny.json</code> and <code>manifest.json</code> before the first run. The other files will be downloaded or generated automatically.</p>
 <pre><code class="language-json">{
   &quot;host&quot;: &quot;sa&quot;,
   &quot;host_name&quot;: &quot;GTA SA: My Custom Mod&quot;

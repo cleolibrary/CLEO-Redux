@@ -141,12 +141,13 @@
                 <div id="content" class="content">
                     <main>
                         <h1 id="configuration"><a class="header" href="#configuration">Configuration</a></h1>
-<p>CLEO Redux exposes some of the configurable settings in the file <code>CLEO\.config\cleo.ini</code>.</p>
+<p>CLEO Redux exposes some of the configurable settings in the file <code>cleo\.config\cleo.ini</code>.</p>
 <h2 id="general"><a class="header" href="#general">General</a></h2>
 <ul>
 <li><code>AllowCs</code> - when set to <code>1</code> CLEO loads and executes <code>*.cs</code> files located in the <a href="./cleo-directory.html">CLEO directory</a>. Enabled by default.</li>
+<li><code>DelegateCs</code> - when set to <code>1</code> CLEO Redux hands compiled scripts (<code>*.cs</code>) over to <a href="./relation-to-cleo-library.html#running-cleo-redux-as-an-addon-to-cleo-library">another instance of CLEO</a> and disables its own CS support. Useful when the other instance can not be detected automatically, e.g. when it is served from modloader. Takes precedence over <code>AllowCs</code>. Disabled by default.</li>
 <li><code>AllowJs</code> - when set to <code>1</code> CLEO loads and executes <code>*.js</code> and <code>*.ts</code> files located in the <a href="./cleo-directory.html">CLEO directory</a>. Enabled by default.</li>
-<li><code>AllowFxt</code> - when set to <code>1</code> CLEO loads and <a href="./using-fxt.html">uses</a> <code>*.fxt</code> files located in the CLEO\CLEO_TEXT directory. Enabled by default.</li>
+<li><code>AllowFxt</code> - when set to <code>1</code> CLEO loads and <a href="./using-fxt.html">uses</a> <code>*.fxt</code> files located in the cleo\cleo_text directory. Enabled by default.</li>
 <li><code>LogOpcodes</code> - when set to <code>1</code> CLEO <a href="./log.html">logs</a> all executed opcodes in custom scripts.</li>
 <li><code>PermissionLevel</code> - sets the <a href="./permissions.html">permission level</a> for unsafe operations (see below). Default is <code>Lax</code>.</li>
 <li><code>LogDirectory</code> - specifies a custom directory for the <a href="./log.html">log file</a>.</li>
