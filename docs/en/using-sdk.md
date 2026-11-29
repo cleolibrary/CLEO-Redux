@@ -43,6 +43,8 @@ Besides commands and file loaders a plugin can subscribe to engine events with c
 | `OnRuntimeInit`                              | on each runtime init: a new game, a saved game load, or a call to `RuntimeInit`                                                                                                    | v4    |
 | `OnShowTextBox`                              | on a `ShowTextBox` call; providing a callback shadows the built-in implementation                                                                                                  | v5    |
 
+Availability depends on the host. `OnBeforeGameProcess` and `OnAfterGameProcess` are fired only for the [supported games](./introduction.md#supported-releases). On a [manifest](./embedding.md#manifest) or unknown host they never fire: that host drives the runtime itself with `RuntimeInit` and `RuntimeNextTick` (see [Embedding](./embedding.md#manually-controlling-the-runtime)), and `OnBeforeScripts`, `OnAfterScripts`, `OnRuntimeInit` and `OnShowTextBox` keep working there. The `is_paused` and `is_restarting` flags are derived from the game's own pause timer (`CTimer`), so they are meaningful only where that game loop hook exists; a host driven through the SDK has to track the pause state itself.
+
 `OnBeforeScripts`, `OnAfterScripts`, `OnBeforeGameProcess` and `OnAfterGameProcess` receive the current time in milliseconds and the time step (the value added to the `TIMERA`/`TIMERB` variables). The game process callbacks also receive `is_paused` and `is_restarting` flags. `is_paused` mirrors `CTimer::m_UserPause || CTimer::m_CodePause`; `is_restarting` is true while the runtime is being (re)initialized.
 
 ```cpp
@@ -175,17 +177,17 @@ Available since SDK v8. `RegisterJitBackend(host_name, backend)` registers a cus
 - register the backend once, early in the plugin's lifetime; the `CleoJitBackend` struct must stay valid for the lifetime of the process
 - `abi_version` must match the value the running build expects (currently `1`)
 
-The backend is a vtable of callbacks:
+The backend is a vtable of callbacks. CLEO calls `create` for every command invocation and `destroy` once that invocation is over:
 
-| Callback                                                                       | Purpose                                                                                                               |
-| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `create(command)`                                                              | returns the state for the command. The `CleoCommand` pointer is borrowed and valid only for the duration of this call |
-| `destroy(state)`                                                               | releases the state                                                                                                    |
-| `input_int`, `input_float`, `input_string`, `input_vector`, `input_global_var` | receive the input values of the command                                                                               |
-| `end_of_arguments`                                                             | signals the end of the input values                                                                                   |
-| `before_alloc`, `alloc_int`, `alloc_float`, `alloc_string`, `alloc_vector`     | request the storage of result values, one `alloc_*` per result                                                        |
-| `get_int`, `get_float`, `get_string`, `get_handle`                             | return a result by its index; `get_string` copies the value into `dest` (at most `max_len` bytes)                     |
-| `execute(state, command_name)`                                                 | runs the command and returns a `HandlerResult`                                                                        |
+| Callback                                                                       | Purpose                                                                                                                                      |
+| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `create(command)`                                                              | returns the state for this invocation. The `CleoCommand` pointer is borrowed and valid only for the duration of this call                    |
+| `destroy(state)`                                                               | releases the state                                                                                                                           |
+| `input_int`, `input_float`, `input_string`, `input_vector`, `input_global_var` | receive the input values of the command                                                                                                      |
+| `before_alloc`, `alloc_int`, `alloc_float`, `alloc_string`, `alloc_vector`     | announce the result slots before `execute`, one `alloc_*` per declared output, with the declared type (a vector output also passes its size) |
+| `end_of_arguments`                                                             | terminates a variadic argument list. CLEO calls it only for commands with variadic inputs or outputs, after the result slots are announced   |
+| `execute(state, command_name)`                                                 | runs the command and returns a `HandlerResult`                                                                                               |
+| `get_int`, `get_float`, `get_string`, `get_handle`                             | return a result by its index; `get_string` copies the value into `dest` (at most `max_len` bytes)                                            |
 
 `create` receives a `CleoCommand` with the command `name`, the `member` it maps to, the `is_static` and `is_condition` flags, and the declared `inputs` and `outputs`. This information is sourced from the [command definition file](./definitions.md).
 

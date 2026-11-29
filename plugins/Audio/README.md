@@ -44,7 +44,7 @@ Documentation: https://library.sannybuilder.com/#/unknown_x86/script/extensions/
 
 ## Demo
 
-See `examples/audio_demo.ts`.
+See `examples/audio_demo.ts` and a [YouTube demo](https://www.youtube.com/watch?v=Hd2VCW3kQMI).
 
 To try in the game, copy `audio_demo.mp3` and `audio_demo.ts` to the CLEO folder (`<game>\cleo\`) and run the game. Press keys `1` through `9` to play different audio demos. Make sure to install the Input plugin (`Input.cleo` / `Input64.cleo` in `cleo_plugins`).
 
