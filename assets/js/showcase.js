@@ -1,26 +1,23 @@
 /* ------------------------------------------------------------------
    Showcase — supported games rail + scroll rails + YouTube facades
 
-   Game art lives in assets/img/games/art/ (per-game character art) and
-   assets/img/games/ (Steam capsules, kept as an alternative source).
+   Game art lives in assets/img/games/art/ (one image per game).
    ------------------------------------------------------------------ */
 
 (function () {
   "use strict";
 
   var ART = "assets/img/games/art/";
-  var COVER = "assets/img/games/";
   var DOCS = "https://re.cleo.li/docs/en/";
 
-  /* `art` = character art, `cover` = Steam capsule (fallback / A-B).
-     `arch` and `versions` are kept as the supported-builds reference only —
-     they are deliberately not rendered on the cards. */
+  /* `art` = the card image. `arch` and `versions` are kept as the
+     supported-builds reference only — they are deliberately not rendered on
+     the cards. */
   var GAMES = [
     {
       id: "gta3",
       title: "GTA III",
       art: ART + "gta3-art.jpg",
-      cover: COVER + "gta3-300.jpg",
       pos: "center 14%",
       accent: "#e8402a",
       href: DOCS + "installation.html",
@@ -29,7 +26,6 @@
       id: "vc",
       title: "GTA Vice City",
       art: ART + "vc-art.jpg",
-      cover: COVER + "vc-300.jpg",
       pos: "center 14%",
       accent: "#ff5fa2",
       href: DOCS + "installation.html",
@@ -38,7 +34,6 @@
       id: "sa",
       title: "GTA San Andreas",
       art: ART + "sa-art.jpg",
-      cover: COVER + "sa-300.jpg",
       pos: "center 12%",
       accent: "#f2a33c",
       href: DOCS + "installation.html",
@@ -47,7 +42,6 @@
       id: "gta_iv",
       title: "GTA IV CE",
       art: ART + "iv-art.jpg",
-      cover: COVER + "gta_iv-300.jpg",
       pos: "center 14%",
       accent: "#9aa4b8",
       href: DOCS + "installation.html",
@@ -56,7 +50,6 @@
       id: "bully",
       title: "Bully SE",
       art: ART + "bully-art.jpg",
-      cover: COVER + "bully-300.jpg",
       pos: "center 14%",
       accent: "#f0b429",
       href: DOCS + "installation.html",
@@ -64,8 +57,7 @@
     {
       id: "witcher3",
       title: "The Witcher 3",
-      art: COVER + "witcher3-300.jpg",
-      cover: COVER + "witcher3-300.jpg",
+      art: ART + "witcher3-art.jpg",
       pos: "center 22%",
       accent: "#c8102e",
       href: "https://github.com/x87/CLEO-Redux-Witcher3",
@@ -74,7 +66,6 @@
       id: "trilogy",
       title: "GTA Trilogy DE",
       art: ART + "trilogy-art.jpg",
-      cover: COVER + "sa_de-300.jpg",
       pos: "center",
       accent: "#7a5cff",
       href: DOCS + "the-definitive-edition-faq.html",
@@ -95,19 +86,8 @@
     });
   }
 
-  function params() {
-    try {
-      return new URLSearchParams(window.location.search);
-    } catch (err) {
-      return null;
-    }
-  }
-
-  var query = params();
-  var preferCover = query && query.get("art") === "cover";
-
   function gameCard(game) {
-    var src = preferCover ? game.cover : game.art;
+    var src = game.art;
     return (
       '<a class="card" href="' +
       esc(game.href) +

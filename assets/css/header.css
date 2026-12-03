@@ -15,35 +15,12 @@
 }
 
 .site-header-inner {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
-  gap: 1rem;
+  justify-content: center;
   max-width: 1440px;
   margin: 0 auto;
   padding: 0.55rem 1.5rem;
-}
-
-/* Brand ---------------------------------------------------------- */
-
-.site-brand {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  color: #fff;
-  text-decoration: none;
-}
-
-.site-brand img {
-  display: block;
-  width: 24px;
-  height: 24px;
-}
-
-.site-brand:hover,
-.site-brand:focus {
-  color: #fff;
-  text-decoration: none;
 }
 
 /* Nav ------------------------------------------------------------ */
@@ -52,7 +29,6 @@
   display: flex;
   align-items: center;
   gap: 0.15rem;
-  justify-self: center;
 }
 
 .site-nav a {
