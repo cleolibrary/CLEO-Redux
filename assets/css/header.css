@@ -1,0 +1,124 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(8, 8, 12, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* Opaque fallback where backdrop-filter is unavailable */
+@supports not ((-webkit-backdrop-filter: blur(4px)) or (backdrop-filter: blur(4px))) {
+  .site-header {
+    background: rgba(6, 6, 10, 0.94);
+  }
+}
+
+.site-header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0.55rem 1.5rem;
+}
+
+/* Brand ---------------------------------------------------------- */
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  justify-self: start;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.site-brand img {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.site-brand:hover,
+.site-brand:focus {
+  color: #fff;
+  text-decoration: none;
+}
+
+.site-brand em {
+  font-style: normal;
+  color: #e9720a;
+}
+
+/* Nav ------------------------------------------------------------ */
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  justify-self: center;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  text-decoration: none;
+}
+
+.site-nav a:focus-visible {
+  outline: 2px solid #e9720a;
+  outline-offset: 2px;
+}
+
+/* Small screens: brand on top, nav centred underneath -------------- */
+
+@media (max-width: 767.98px) {
+  .site-header-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 0.3rem;
+    padding: 0.45rem 0.75rem 0.5rem;
+  }
+
+  .site-brand {
+    justify-self: center;
+    font-size: 0.95rem;
+  }
+
+  .site-brand img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .site-nav {
+    justify-self: center;
+    gap: 0;
+  }
+
+  .site-nav a {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.78rem;
+  }
+}
