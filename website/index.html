@@ -14,7 +14,9 @@
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="assets/css/starter2.css" />
-    <link rel="stylesheet" href="assets/css/carousel.css" />
+    <link rel="stylesheet" href="assets/css/page.css" />
+    <link rel="stylesheet" href="assets/css/header.css" />
+    <link rel="stylesheet" href="assets/css/showcase.css" />
     <style>
       .stroke {
         text-shadow:
@@ -30,50 +32,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="tsparticles"></div>
-
-    <main class="container-xl">
-      <div class="text-center text-white-50 pt-2" style="font-size: 75%">
-        <span>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            fill="currentColor"
-            class="bi bi-discord"
-            viewBox="0 0 16 16"
-          >
-            <path
-              d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.19 12.19 0 0 0-3.658 0 8.258 8.258 0 0 0-.412-.833.051.051 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.041.041 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032c.001.014.01.028.021.037a13.276 13.276 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019c.308-.42.582-.863.818-1.329a.05.05 0 0 0-.01-.059.051.051 0 0 0-.018-.011 8.875 8.875 0 0 1-1.248-.595.05.05 0 0 1-.02-.066.051.051 0 0 1 .015-.019c.084-.063.168-.129.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.052.052 0 0 1 .053.007c.08.066.164.132.248.195a.051.051 0 0 1-.004.085 8.254 8.254 0 0 1-1.249.594.05.05 0 0 0-.03.03.052.052 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.235 13.235 0 0 0 4.001-2.02.049.049 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.034.034 0 0 0-.02-.019Zm-8.198 7.307c-.789 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612Zm5.316 0c-.788 0-1.438-.724-1.438-1.612 0-.889.637-1.613 1.438-1.613.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612Z"
-            />
-          </svg> </span
-        ><a href="https://cleo.li/discord" class="mr-3">Discord</a>
-        <span>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            fill="currentColor"
-            class="bi bi-youtube"
-            viewBox="0 0 16 16"
-          >
-            <path
-              d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.007 2.007 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.007 2.007 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31.4 31.4 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.007 2.007 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A99.788 99.788 0 0 1 7.858 2h.193zM6.4 5.209v4.818l4.157-2.408L6.4 5.209z"
-            />
-          </svg> </span
-        ><a href="https://www.youtube.com/playlist?list=PLNxQuEFtVkeizoLEQiok7qzr1f0mcwfFb" class="mr-3">YouTube</a>
-        <span
-          ><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-            <path
-              fill="currentColor"
-              d="M512 194.8c0 101.3-82.4 183.8-183.8 183.8-101.7 0-184.4-82.4-184.4-183.8 0-101.6 82.7-184.3 184.4-184.3C429.6 10.5 512 93.2 512 194.8zM0 501.5h90v-491H0v491z"
-              class=""
-            ></path></svg
-        ></span>
-        <a href="https://patreon.com/seemann">Patreon</a>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <nav class="site-nav" aria-label="Main">
+          <a href="https://github.com/cleolibrary/CLEO-Redux/releases/latest">Download</a>
+          <a href="/docs">Learn</a>
+          <a href="https://cleo.li/discord">Chat</a>
+          <a href="https://patreon.com/seemann">Support</a>
+        </nav>
       </div>
-      <div class="row h-100 align-items-center justify-content-center text-center" style="padding-top: 5rem">
-        <div class="col-10">
+    </header>
+
+    <main>
+      <div class="hero-scene">
+        <div id="tsparticles" aria-hidden="true"></div>
+
+        <div class="page hero-inner">
+          <div class="row align-items-center justify-content-center text-center">
+            <div class="col-12">
+              <div class="hero-copy">
           <h1 class="font-weight-bold d-flex justify-content-center">
             <span class="d-flex mr-2" style="fill: currentColor; width: 2.5rem">
               <svg
@@ -113,17 +90,15 @@
                 </g>
               </svg>
             </span>
-            <span class="text-nowrap">CLEO Redux</span>
+            <span class="text-nowrap">CLEO <em>Redux</em></span>
           </h1>
           <hr class="divider" />
           <div class="mb-4 text-white-75 stroke">
             <p data-translate="lead1">
-              CLEO Redux is a plugin for executing JavaScript or TypeScript code in GTA 3D era games and
-              <a href="https://re.cleo.li/docs/en/embedding.html">other games or applications</a>.
+              Scripts for GTA and beyond made in your favorite text editor.
             </p>
             <p data-translate="lead2">
-              Its flexible, extensible and secure environment provides rich scripting capabilities with low-entry
-              barrier.
+              A powerful yet easy-to-use scripting platform for classic and modern games.
             </p>
           </div>
 
@@ -142,187 +117,213 @@
               <small class="pt-1 text-muted stroke">v1.6.0 | Nov 28, 2026</small>
             </div>
           </div>
-
-          <div style="background: rgba(0, 0, 0, 0.25); border-radius: 8px; margin-top: 2rem; padding: 0.5rem 1rem">
-            <div class="d-flex flex-column">
-              <div class="pt-3 mr-3 h3 font-weight-bold stroke">Featured Projects</div>
-
-              <div id="featuredProjectsCarousel" class="carousel slide" data-ride="carousel" data-interval="10000">
-                <ol class="carousel-indicators">
-                  <li data-target="#featuredProjectsCarousel" data-slide-to="0" class="active"></li>
-                  <li data-target="#featuredProjectsCarousel" data-slide-to="1"></li>
-                  <li data-target="#featuredProjectsCarousel" data-slide-to="2"></li>
-                  <li data-target="#featuredProjectsCarousel" data-slide-to="3"></li>
-                  <li data-target="#featuredProjectsCarousel" data-slide-to="4"></li>
-                  <li data-target="#featuredProjectsCarousel" data-slide-to="5"></li>
-                  <li data-target="#featuredProjectsCarousel" data-slide-to="6"></li>
-                  <li data-target="#featuredProjectsCarousel" data-slide-to="7"></li>
-                  <li data-target="#featuredProjectsCarousel" data-slide-to="8"></li>
-                </ol>
-
-                <div class="carousel-inner text-center">
-                  <div class="carousel-item active">
-                    <div class="d-flex flex-column align-items-center">
-                      <div class="carousel-media">
-                        <img src="assets/img/gta3.ts.png" alt="GTA3.ts" />
-                      </div>
-                      <a href="https://github.com/x87/gta3.ts">GTA III Mission Script in TypeScript</a>
-                      <small class="text-muted">by Seemann</small>
-                    </div>
-                  </div>
-                  <div class="carousel-item">
-                    <div class="d-flex flex-column align-items-center">
-                      <div class="carousel-media">
-                        <img src="https://i.imgur.com/j5ZSzY8.jpeg" alt="Extended Controls" />
-                      </div>
-                      <a
-                        href="https://github.com/VitalRus95/gta-scripts/tree/main/CLEO%20Redux/GTA%20SA/Extended%20Controls"
-                        >Extended Controls</a
-                      >
-                      <small class="text-muted">by Vital</small>
-                    </div>
-                  </div>
-                  <div class="carousel-item">
-                    <div class="d-flex flex-column align-items-center">
-                      <div class="carousel-media">
-                        <img src="https://i.imgur.com/AFTGcuH.png" alt="Mission Framework" />
-                      </div>
-                      <a href="https://github.com/wmysterio/CLEO-Redux-Missions-Framework">Mission Framework</a>
-                      <small class="text-muted">by wmysterio</small>
-                    </div>
-                  </div>
-                  <div class="carousel-item">
-                    <div class="d-flex flex-column align-items-center">
-                      <div class="carousel-media">
-                        <img src="https://i.imgur.com/262kxJV.jpeg" alt="GTA IV Scripts" />
-                      </div>
-                      <a href="https://github.com/ricardofiorani/cleo-redux-scripts">GTA IV Scripts</a>
-                      <small class="text-muted">by Ricardo</small>
-                    </div>
-                  </div>
-                  <div class="carousel-item">
-                    <div class="d-flex flex-column align-items-center">
-                      <button
-                        type="button"
-                        class="yt-facade"
-                        data-video-id="VD6_3WYGNlw"
-                        data-embed-src="https://www.youtube.com/embed/VD6_3WYGNlw?si=ydlC8QcVaOeqlP6i&autoplay=1"
-                        aria-label="Play video: Ragdoll Balancing"
-                      >
-                        <img
-                          class="yt-thumb"
-                          src="https://i.ytimg.com/vi/VD6_3WYGNlw/maxresdefault.jpg"
-                          data-fb="0"
-                          onerror="ytThumbFallback(this)"
-                          alt="Ragdoll Balancing video thumbnail"
-                          loading="lazy"
-                        />
-                        <span class="yt-play" aria-hidden="true"></span>
-                      </button>
-                      <a href="https://libertycity.net/files/gta-4/227098-ragdoll-balancing.html">Ragdoll Balancing</a>
-                      <small class="text-muted">by Cowboy69</small>
-                    </div>
-                  </div>
-                  <div class="carousel-item">
-                    <div class="d-flex flex-column align-items-center">
-                      <button
-                        type="button"
-                        class="yt-facade"
-                        data-video-id="_whPSB7gBa0"
-                        data-embed-src="https://www.youtube.com/embed/_whPSB7gBa0?si=iJc9Sk64NkAwyqmU&autoplay=1"
-                        aria-label="Play video: Vehicle Recording Menu"
-                      >
-                        <img
-                          class="yt-thumb"
-                          src="https://i.ytimg.com/vi/_whPSB7gBa0/maxresdefault.jpg"
-                          data-fb="0"
-                          onerror="ytThumbFallback(this)"
-                          alt="Vehicle Recording Menu video thumbnail"
-                          loading="lazy"
-                        />
-                        <span class="yt-play" aria-hidden="true"></span>
-                      </button>
-
-                      <a href="https://github.com/emil6strutui/cleo-redux-carrec-injecter">Vehicle Recording Menu</a>
-                      <small class="text-muted">by Benjamin Strutui</small>
-                    </div>
-                  </div>
-                  <div class="carousel-item">
-                    <div class="d-flex flex-column align-items-center">
-                      <div class="carousel-media">
-                        <img
-                          src="https://staticdelivery.nexusmods.com/mods/4142/images/thumbnails/817/817-1702837677-1119713764.png"
-                          alt="Cheat Menu mod for GTA III-VC-SA DE"
-                        />
-                      </div>
-                      <a href="https://www.nexusmods.com/grandtheftautothetrilogy/mods/817"
-                        >Cheat Menu mod for GTA III-VC-SA Definitive Edition</a
-                      >
-                      <small class="text-muted">by Mateusz Korbut</small>
-                    </div>
-                  </div>
-                  <div class="carousel-item">
-                    <div class="d-flex flex-column align-items-center">
-                      <button
-                        type="button"
-                        class="yt-facade"
-                        data-video-id="rI5K4_ejwd8"
-                        data-embed-src="https://www.youtube.com/embed/rI5K4_ejwd8?si=WdfJzDMzx_PQP5fw&autoplay=1"
-                        aria-label="Play video: GTA Vice City Redux"
-                      >
-                        <img
-                          class="yt-thumb"
-                          src="https://i.ytimg.com/vi/rI5K4_ejwd8/maxresdefault.jpg"
-                          data-fb="0"
-                          onerror="ytThumbFallback(this)"
-                          alt="GTA Vice City Redux video thumbnail"
-                          loading="lazy"
-                        />
-                        <span class="yt-play" aria-hidden="true"></span>
-                      </button>
-                      <a href="https://github.com/VitalRus95/gta-scripts/tree/main/CLEO%20Redux/GTA%20VC/Redux"
-                        >GTA Vice City Redux</a
-                      >
-                      <small class="text-muted">by Vital</small>
-                    </div>
-                  </div>
-                  <div class="carousel-item">
-                    <div class="d-flex flex-column align-items-center">
-                      <button
-                        type="button"
-                        class="yt-facade"
-                        data-video-id="da73b6bYtUQ"
-                        data-embed-src="https://www.youtube.com/embed/da73b6bYtUQ?autoplay=1"
-                        aria-label="Play video: Dynamic Car Camera"
-                      >
-                        <img
-                          class="yt-thumb"
-                          src="https://i.ytimg.com/vi/da73b6bYtUQ/maxresdefault.jpg"
-                          data-fb="0"
-                          onerror="ytThumbFallback(this)"
-                          alt="Dynamic Car Camera video thumbnail"
-                          loading="lazy"
-                        />
-                        <span class="yt-play" aria-hidden="true"></span>
-                      </button>
-                      <a href="https://www.youtube.com/watch?v=da73b6bYtUQ">Dynamic Car Camera</a>
-                      <small class="text-muted">by 8eHg</small>
-                    </div>
-                  </div>
-                </div>
-
-                <a class="carousel-control-prev" href="#featuredProjectsCarousel" role="button" data-slide="prev">
-                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                  <span class="sr-only">Previous</span>
-                </a>
-                <a class="carousel-control-next" href="#featuredProjectsCarousel" role="button" data-slide="next">
-                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                  <span class="sr-only">Next</span>
-                </a>
               </div>
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="page sections">
+<section class="showcase" id="supported-games" aria-labelledby="supported-games-title">
+            <div class="section-head">
+              <h2 class="section-title" id="supported-games-title">Supported games</h2>
+              
+            </div>
+
+            <div class="rail-wrap">
+  <button type="button" class="rail-btn" data-dir="prev" aria-label="Scroll games left">
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M10.5 2.5 5 8l5.5 5.5 1.06-1.06L7.12 8l4.44-4.44z" />
+                    </svg>
+                  </button>
+                  <button type="button" class="rail-btn" data-dir="next" aria-label="Scroll games right">
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M5.5 2.5 11 8l-5.5 5.5-1.06-1.06L8.88 8 4.44 3.56z" />
+                    </svg>
+                  </button>
+              
+              <div class="rail rail--games" data-games tabindex="0" role="region" aria-label="Supported games"></div>
+            </div>
+
+            <noscript>
+              <p class="section-lead mt-2 mb-0">
+                Supports GTA III, Vice City and San Andreas (classic 1.0), GTA IV: The Complete Edition, GTA III / Vice
+                City / San Andreas: The Definitive Edition, Bully: Scholarship Edition, The Witcher 3, re3 and reVC.
+                Any other Windows game or application can be
+                <a href="https://re.cleo.li/docs/en/embedding.html">embedded</a>.
+              </p>
+            </noscript>
+
+            
+          </section>
+
+          <section class="showcase" id="featured-projects" aria-labelledby="featured-projects-title">
+            <div class="section-head">
+              <h2 class="section-title" id="featured-projects-title">Featured projects</h2>
+              <p class="section-lead">Scripts, mods and videos built by the community.</p>
+            </div>
+
+            <div class="rail-wrap">
+  <button type="button" class="rail-btn" data-dir="prev" aria-label="Scroll projects left">
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M10.5 2.5 5 8l5.5 5.5 1.06-1.06L7.12 8l4.44-4.44z" />
+                    </svg>
+                  </button>
+                  <button type="button" class="rail-btn" data-dir="next" aria-label="Scroll projects right">
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M5.5 2.5 11 8l-5.5 5.5-1.06-1.06L8.88 8 4.44 3.56z" />
+                    </svg>
+                  </button>
+              
+              <div class="rail rail--projects" tabindex="0" role="region" aria-label="Featured projects">
+              <a class="card" href="https://github.com/x87/gta3.ts" style="--accent:#e9720a">
+                <span class="card-media">
+                  <img src="assets/img/gta3.ts.png" alt="GTA III Mission Script in TypeScript" loading="lazy" decoding="async" />
+                </span>
+                <span class="card-caption">
+                  <span class="card-title">GTA III Mission Script in TypeScript</span>
+                  <span class="card-sub">by Seemann</span>
+                </span>
+              </a>
+              <a class="card" href="https://github.com/VitalRus95/gta-scripts/tree/main/CLEO%20Redux/GTA%20SA/Extended%20Controls" style="--accent:#e9720a">
+                <span class="card-media">
+                  <img src="https://i.imgur.com/j5ZSzY8.jpeg" alt="Extended Controls" loading="lazy" decoding="async" />
+                </span>
+                <span class="card-caption">
+                  <span class="card-title">Extended Controls</span>
+                  <span class="card-sub">by Vital</span>
+                </span>
+              </a>
+              <a class="card" href="https://github.com/wmysterio/CLEO-Redux-Missions-Framework" style="--accent:#e9720a">
+                <span class="card-media">
+                  <img src="https://i.imgur.com/AFTGcuH.png" alt="Mission Framework" loading="lazy" decoding="async" />
+                </span>
+                <span class="card-caption">
+                  <span class="card-title">Mission Framework</span>
+                  <span class="card-sub">by wmysterio</span>
+                </span>
+              </a>
+              <a class="card" href="https://github.com/ricardofiorani/cleo-redux-scripts" style="--accent:#e9720a">
+                <span class="card-media">
+                  <img src="https://i.imgur.com/262kxJV.jpeg" alt="GTA IV Scripts" loading="lazy" decoding="async" />
+                </span>
+                <span class="card-caption">
+                  <span class="card-title">GTA IV Scripts</span>
+                  <span class="card-sub">by Ricardo</span>
+                </span>
+              </a>
+              <article class="card" style="--accent:#e9720a">
+                <span class="card-media">
+                  <button
+                    type="button"
+                    class="yt-facade"
+                    data-video-id="VD6_3WYGNlw"
+                    data-embed-src="https://www.youtube.com/embed/VD6_3WYGNlw?si=ydlC8QcVaOeqlP6i&autoplay=1"
+                    aria-label="Play video: Ragdoll Balancing"
+                  >
+                    <img
+                      class="yt-thumb"
+                      src="https://i.ytimg.com/vi/VD6_3WYGNlw/maxresdefault.jpg"
+                      data-fb="0"
+                      onerror="ytThumbFallback(this)"
+                      alt="Ragdoll Balancing video thumbnail"
+                      loading="lazy"
+                    />
+                    <span class="yt-play" aria-hidden="true"></span>
+                  </button>
+                </span>
+                <span class="card-caption">
+                  <a class="card-title" href="https://libertycity.net/files/gta-4/227098-ragdoll-balancing.html">Ragdoll Balancing</a>
+                  <span class="card-sub">by Cowboy69</span>
+                </span>
+              </article>
+              <article class="card" style="--accent:#e9720a">
+                <span class="card-media">
+                  <button
+                    type="button"
+                    class="yt-facade"
+                    data-video-id="_whPSB7gBa0"
+                    data-embed-src="https://www.youtube.com/embed/_whPSB7gBa0?si=iJc9Sk64NkAwyqmU&autoplay=1"
+                    aria-label="Play video: Vehicle Recording Menu"
+                  >
+                    <img
+                      class="yt-thumb"
+                      src="https://i.ytimg.com/vi/_whPSB7gBa0/maxresdefault.jpg"
+                      data-fb="0"
+                      onerror="ytThumbFallback(this)"
+                      alt="Vehicle Recording Menu video thumbnail"
+                      loading="lazy"
+                    />
+                    <span class="yt-play" aria-hidden="true"></span>
+                  </button>
+                </span>
+                <span class="card-caption">
+                  <a class="card-title" href="https://github.com/emil6strutui/cleo-redux-carrec-injecter">Vehicle Recording Menu</a>
+                  <span class="card-sub">by Benjamin Strutui</span>
+                </span>
+              </article>
+              <a class="card" href="https://www.nexusmods.com/grandtheftautothetrilogy/mods/817" style="--accent:#e9720a">
+                <span class="card-media">
+                  <img src="https://staticdelivery.nexusmods.com/mods/4142/images/thumbnails/817/817-1702837677-1119713764.png" alt="Cheat Menu mod for GTA III-VC-SA Definitive Edition" loading="lazy" decoding="async" />
+                </span>
+                <span class="card-caption">
+                  <span class="card-title">Cheat Menu mod for GTA III-VC-SA Definitive Edition</span>
+                  <span class="card-sub">by Mateusz Korbut</span>
+                </span>
+              </a>
+              <article class="card" style="--accent:#e9720a">
+                <span class="card-media">
+                  <button
+                    type="button"
+                    class="yt-facade"
+                    data-video-id="rI5K4_ejwd8"
+                    data-embed-src="https://www.youtube.com/embed/rI5K4_ejwd8?si=WdfJzDMzx_PQP5fw&autoplay=1"
+                    aria-label="Play video: GTA Vice City Redux"
+                  >
+                    <img
+                      class="yt-thumb"
+                      src="https://i.ytimg.com/vi/rI5K4_ejwd8/maxresdefault.jpg"
+                      data-fb="0"
+                      onerror="ytThumbFallback(this)"
+                      alt="GTA Vice City Redux video thumbnail"
+                      loading="lazy"
+                    />
+                    <span class="yt-play" aria-hidden="true"></span>
+                  </button>
+                </span>
+                <span class="card-caption">
+                  <a class="card-title" href="https://github.com/VitalRus95/gta-scripts/tree/main/CLEO%20Redux/GTA%20VC/Redux">GTA Vice City Redux</a>
+                  <span class="card-sub">by Vital</span>
+                </span>
+              </article>
+              <article class="card" style="--accent:#e9720a">
+                <span class="card-media">
+                  <button
+                    type="button"
+                    class="yt-facade"
+                    data-video-id="da73b6bYtUQ"
+                    data-embed-src="https://www.youtube.com/embed/da73b6bYtUQ?autoplay=1"
+                    aria-label="Play video: Dynamic Car Camera"
+                  >
+                    <img
+                      class="yt-thumb"
+                      src="https://i.ytimg.com/vi/da73b6bYtUQ/maxresdefault.jpg"
+                      data-fb="0"
+                      onerror="ytThumbFallback(this)"
+                      alt="Dynamic Car Camera video thumbnail"
+                      loading="lazy"
+                    />
+                    <span class="yt-play" aria-hidden="true"></span>
+                  </button>
+                </span>
+                <span class="card-caption">
+                  <a class="card-title" href="https://www.youtube.com/watch?v=da73b6bYtUQ">Dynamic Car Camera</a>
+                  <span class="card-sub">by 8eHg</span>
+                </span>
+              </article>
+              </div>
+            </div>
+          </section>
       </div>
     </main>
 
@@ -340,64 +341,12 @@
       </small>
     </footer>
 
+    <!-- Showcase rails (supported games, featured projects, YouTube facades) -->
+    <script src="assets/js/showcase.js"></script>
+
     <!-- Bootstrap JS and dependencies -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Initialize carousel manually -->
-    <script>
-      $(document).ready(function () {
-        // Select random starting item
-        var randomIndex = Math.floor(Math.random() * 9);
-
-        // Remove active class from default first item
-        $("#featuredProjectsCarousel .carousel-item.active").removeClass("active");
-        $("#featuredProjectsCarousel .carousel-indicators .active").removeClass("active");
-
-        // Add active class to random item and indicator
-        $("#featuredProjectsCarousel .carousel-item").eq(randomIndex).addClass("active");
-        $("#featuredProjectsCarousel .carousel-indicators li").eq(randomIndex).addClass("active");
-
-        // Initialize carousel
-        $("#featuredProjectsCarousel").carousel({
-          interval: 10000,
-          ride: "carousel",
-        });
-      });
-    </script>
-
-    <!-- Lite YouTube embeds: high-res thumbnail facade that loads the real player on click -->
-    <script>
-      // Walk down the available YouTube thumbnail qualities if a higher one is missing
-      function ytThumbFallback(img) {
-        var facade = img.closest(".yt-facade");
-        var id = facade ? facade.getAttribute("data-video-id") : null;
-        if (!id) return;
-        var order = ["maxresdefault", "sddefault", "hqdefault"];
-        var step = parseInt(img.getAttribute("data-fb") || "0", 10) + 1;
-        if (step < order.length) {
-          img.setAttribute("data-fb", String(step));
-          img.src = "https://i.ytimg.com/vi/" + id + "/" + order[step] + ".jpg";
-        }
-      }
-
-      $(document).ready(function () {
-        $(".yt-facade").on("click", function () {
-          var facade = $(this);
-          var iframe = $("<iframe>", {
-            style: "width: 560px; max-width: 100%; height: 320px; margin-bottom: 10px;",
-            src: facade.data("embed-src"),
-            title: "YouTube video player",
-            frameborder: "0",
-            allow:
-              "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
-            referrerpolicy: "strict-origin-when-cross-origin",
-            allowfullscreen: "allowfullscreen",
-          });
-          facade.replaceWith(iframe);
-        });
-      });
-    </script>
 
     <script
       src="https://cdn.jsdelivr.net/npm/tsparticles-preset-stars@1.20.0/tsparticles.preset.stars.bundle.min.js"
@@ -407,6 +356,7 @@
     <script type="text/javascript">
       tsParticles.load("tsparticles", {
         preset: "stars",
+        fullScreen: { enable: false },
       });
     </script>
   </body>
