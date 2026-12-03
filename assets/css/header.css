@@ -58,27 +58,14 @@
   outline-offset: 2px;
 }
 
-/* Small screens: brand on top, nav centred underneath -------------- */
+/* Small screens: tighter header, nav stays centred ----------------- */
 
 @media (max-width: 767.98px) {
   .site-header-inner {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 0.3rem;
     padding: 0.45rem 0.75rem 0.5rem;
   }
 
-  .site-brand {
-    justify-self: center;
-  }
-
-  .site-brand img {
-    width: 20px;
-    height: 20px;
-  }
-
   .site-nav {
-    justify-self: center;
     gap: 0;
   }
 
